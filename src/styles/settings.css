@@ -1,0 +1,560 @@
+/* ============================================================
+   PDF Ninja — The Dojo (settings).
+   Ready your stance before the duel. The hero choice is your
+   WEAPON — the control mode — which is also the discipline you
+   are ranked on. Mouse (the blade) vs Hand (empty hand, webcam).
+   Same cut-steel language as the rest; red stays scarce —
+   ember marks only the chosen weapon and live actions.
+
+   Ported 1:1 from the design prototype (art-tmp/css/dojo.css).
+   Scene/layer/vignette/.layer--fx come from the shared styles.
+   ============================================================ */
+
+.dojo-bg {
+  background: url('../assets/art/bg.png') center 52% / cover no-repeat;
+  filter: blur(11px) brightness(.36) saturate(.82);
+  scale: 1.06;
+}
+
+.dojo {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: clamp(18px, 3.5vh, 40px) 0 64px;
+  outline: none;
+}
+.dojo:focus-visible { box-shadow: inset 0 0 0 2px var(--ember-soft); }
+
+.dojo__inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 44px);
+}
+
+/* ---------- header (shared pattern) ---------- */
+
+.dojo__head { display: flex; align-items: center; gap: 18px; margin-bottom: 4px; }
+.dojo__title {
+  font: 400 clamp(24px, 4vh, 32px)/1.1 var(--font-display);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--moon-text);
+  text-shadow: 0 2px 0 rgba(4, 6, 14, .85), 0 0 22px rgba(127, 168, 216, .3);
+}
+.dojo__sub {
+  margin: 2px 0 0 60px;
+  font: 600 12.5px/1.5 var(--font-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ui-dim);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+}
+
+/* ---------- section shell ---------- */
+
+.sect { margin-top: 30px; }
+.sect__sign {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 13px;
+  font: 400 17px/1 var(--font-display);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--moonlight);
+  text-shadow: 0 1px 3px rgba(4, 6, 14, .95);
+}
+.sect__hint {
+  font: 700 11px/1 var(--font-ui);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--moon-meta);
+}
+
+/* ============================================================
+   WEAPON — the hero choice (radiogroup of two cards)
+   ============================================================ */
+
+.weapon {
+  display: grid;
+  /* Flows to three cards across on desktop (Empty Hand · The Blade · Two Swords)
+     and stacks on narrow screens. */
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.weapon__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 20px;
+  text-align: left;
+  clip-path: polygon(14px 0, calc(100% - 4px) 0, 100% 14px, calc(100% - 14px) 100%, 4px 100%, 0 calc(100% - 14px));
+  background: linear-gradient(163deg, rgba(127, 168, 216, .28), rgba(127, 168, 216, .07) 52%, rgba(127, 168, 216, .2));
+  transition: background .25s ease, filter .25s ease;
+}
+.weapon__card::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  z-index: 0;
+  clip-path: polygon(13.3px 0, calc(100% - 3.6px) 0, 100% 13.3px, calc(100% - 13.3px) 100%, 3.6px 100%, 0 calc(100% - 13.3px));
+  background: linear-gradient(168deg, #141f3a 0%, #0a1020 58%, #080d1a 100%);
+  transition: background .25s ease;
+}
+.weapon__card > * { position: relative; z-index: 1; }
+.weapon__card:hover .weapon__name { color: var(--moon-text); }
+.weapon__card:hover .weapon__ic { fill: var(--moon-bright); }
+.weapon__card:focus-visible { outline: 2px solid var(--ember-soft); outline-offset: 3px; }
+
+.weapon__ic {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  fill: #8ea6cc;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .8));
+  transition: fill .25s ease, filter .25s ease;
+}
+.weapon__txt { display: grid; gap: 4px; min-width: 0; }
+.weapon__name {
+  font: 400 18px/1 var(--font-display);
+  letter-spacing: .04em;
+  color: var(--moon-bright);
+  text-shadow: 0 1px 0 rgba(4, 6, 14, .9);
+  transition: color .25s ease;
+}
+.weapon__mode {
+  font: 700 10px/1 var(--font-ui);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ui-note);
+}
+.weapon__desc {
+  margin-top: 2px;
+  font: 500 12px/1.4 var(--font-ui);
+  letter-spacing: .02em;
+  color: #8ea3c6;
+}
+
+/* the growing ember blade — marks the chosen weapon */
+.weapon__card::after {
+  content: '';
+  position: absolute;
+  left: 16px; right: 16px;
+  bottom: 7px;
+  height: 2px;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent, var(--ember-soft) 26%, var(--ember-hot) 50%, var(--ember-soft) 74%, transparent);
+  box-shadow: 0 0 10px rgba(255, 48, 24, .8);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+}
+
+.weapon__card.is-chosen { filter: drop-shadow(0 0 16px rgba(255, 48, 24, .12)); }
+.weapon__card.is-chosen::before {
+  background:
+    radial-gradient(120% 130% at 50% 120%, rgba(255, 60, 28, .16), transparent 58%),
+    linear-gradient(168deg, #1b2340 0%, #0d1120 58%, #0a0e1c 100%);
+}
+.weapon__card.is-chosen .weapon__ic { fill: var(--ember-hot); filter: drop-shadow(0 0 8px rgba(255, 90, 50, .55)); }
+.weapon__card.is-chosen .weapon__name { color: var(--flash); }
+.weapon__card.is-chosen .weapon__mode { color: var(--ember-dim); }
+.weapon__card.is-chosen::after { transform: scaleX(1); }
+
+/* chosen seal (top-right) */
+.weapon__seal {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  background: linear-gradient(160deg, rgba(255, 85, 51, .95), rgba(150, 30, 14, .95));
+  opacity: 0;
+  transform: scale(.6);
+  transition: opacity .2s ease, transform .3s cubic-bezier(.2, .9, .3, 1.4);
+}
+.weapon__seal svg { width: 12px; height: 12px; stroke: var(--flash); }
+.weapon__card.is-chosen .weapon__seal { opacity: 1; transform: none; }
+
+/* ============================================================
+   STANCE — contextual panel below the two cards
+   ============================================================ */
+
+.stance {
+  position: relative;
+  margin-top: 12px;
+  padding: 20px;
+  clip-path: polygon(16px 0, calc(100% - 5px) 0, 100% 16px, calc(100% - 16px) 100%, 5px 100%, 0 calc(100% - 16px));
+  background: linear-gradient(163deg, rgba(127, 168, 216, .26), rgba(127, 168, 216, .06) 55%, rgba(127, 168, 216, .18));
+}
+.stance::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  z-index: 0;
+  clip-path: polygon(15.3px 0, calc(100% - 4.6px) 0, 100% 15.3px, calc(100% - 15.3px) 100%, 4.6px 100%, 0 calc(100% - 15.3px));
+  background: linear-gradient(168deg, #131e39 0%, #0b1122 56%, #080d1a 100%);
+}
+.stance > * { position: relative; z-index: 1; }
+
+/* mouse stance — nothing to configure, a calm note */
+.stance__calm {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 500 13.5px/1.5 var(--font-ui);
+  letter-spacing: .03em;
+  color: var(--ui-dim);
+}
+.stance__calm svg { flex: none; width: 26px; height: 26px; fill: var(--moonlight); opacity: .8; }
+
+/* hand stance — camera preview + calibration */
+.stance__cam {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.cam-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  clip-path: polygon(12px 0, calc(100% - 4px) 0, 100% 12px, calc(100% - 12px) 100%, 4px 100%, 0 calc(100% - 12px));
+  background: rgba(4, 7, 16, .9);
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .28);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.cam-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* mirror — you face yourself */
+  display: none;
+}
+.cam-frame.is-live video { display: block; }
+.cam-frame.is-live .cam-frame__idle { display: none; }
+
+/* idle / permission placeholder */
+.cam-frame__idle {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+}
+.cam-frame__idle svg { width: 40px; height: 40px; fill: #4a5b7e; }
+.cam-frame__idle p {
+  font: 600 11.5px/1.5 var(--font-ui);
+  letter-spacing: .06em;
+  color: var(--ui-note);
+  max-width: 200px;
+}
+
+/* live corner brackets — a targeting/calibration feel */
+.cam-frame.is-live::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1.5px solid rgba(255, 85, 51, .45);
+  clip-path: polygon(0 0, 22px 0, 22px 2px, 2px 2px, 2px 22px, 0 22px,
+                     0 100%, 22px 100%, 22px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 22px), 0 calc(100% - 22px),
+                     100% 100%, calc(100% - 22px) 100%, calc(100% - 22px) calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) calc(100% - 22px), 100% calc(100% - 22px),
+                     100% 0, calc(100% - 22px) 0, calc(100% - 22px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 22px, 100% 22px);
+  pointer-events: none;
+}
+.cam-frame__live-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px 5px;
+  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+  background: rgba(10, 15, 30, .8);
+  font: 700 8.5px/1 var(--font-ui);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #ffd9cd;
+}
+.cam-frame.is-live .cam-frame__live-tag { display: flex; }
+.cam-frame__live-tag i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ember);
+  box-shadow: 0 0 7px rgba(255, 48, 24, .9);
+  animation: rec-blink 1.4s ease-in-out infinite;
+}
+@keyframes rec-blink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+.stance__controls { display: grid; gap: 16px; }
+
+/* enable-camera CTA */
+.btn-enable {
+  justify-self: start;
+  padding: 12px 22px;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  background: linear-gradient(165deg, rgba(255, 85, 51, .9), rgba(178, 34, 18, .92));
+  font: 700 12.5px/1 var(--font-ui);
+  letter-spacing: .16em;
+  text-indent: .16em;
+  text-transform: uppercase;
+  color: var(--flash);
+  text-shadow: 0 1px 2px rgba(60, 8, 2, .6);
+  transition: filter .2s ease, transform .15s ease;
+}
+.btn-enable:hover { filter: brightness(1.14) drop-shadow(0 0 12px rgba(255, 48, 24, .5)); }
+.btn-enable:active { transform: scale(.97); }
+.btn-enable:focus-visible { outline: 2px solid var(--ember-hot); outline-offset: 3px; }
+
+.cam-err {
+  font: 600 12px/1.5 var(--font-ui);
+  letter-spacing: .03em;
+  color: var(--ember-soft);
+}
+.cam-err[hidden] { display: none; }
+
+/* privacy line — quiet, reassuring */
+.privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font: 500 11.5px/1.5 var(--font-ui);
+  letter-spacing: .02em;
+  color: var(--moon-3);
+}
+.privacy svg { flex: none; width: 15px; height: 15px; fill: var(--ui-note); margin-top: 1px; }
+.privacy em { font-style: normal; color: var(--moon-bright); }
+
+/* ============================================================
+   Fields — labels + control (toggle / slider / segment)
+   ============================================================ */
+
+.field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+.field + .field { margin-top: 14px; }
+.field__label { display: grid; gap: 3px; }
+.field__name {
+  font: 600 13.5px/1.2 var(--font-ui);
+  letter-spacing: .04em;
+  color: var(--moon-text);
+}
+.field__note {
+  font: 500 11.5px/1.4 var(--font-ui);
+  letter-spacing: .02em;
+  color: var(--moon-meta);
+}
+.field__control { display: flex; align-items: center; gap: 14px; }
+.field.is-off { opacity: .55; }
+
+/* toggle switch — cut-steel track, ember when on */
+.toggle {
+  position: relative;
+  width: 52px;
+  height: 26px;
+  flex: none;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  background: rgba(6, 10, 22, .85);
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .3);
+  transition: background .22s ease, box-shadow .22s ease;
+}
+.toggle__knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+  background: linear-gradient(160deg, #8ea6cc, #56688c);
+  transition: transform .22s cubic-bezier(.4, 0, .2, 1), background .22s ease;
+}
+.toggle[aria-pressed="true"] {
+  background: linear-gradient(165deg, rgba(255, 85, 51, .5), rgba(140, 26, 12, .6));
+  box-shadow: inset 0 0 0 1px rgba(255, 85, 51, .6), 0 0 12px rgba(255, 48, 24, .25);
+}
+.toggle[aria-pressed="true"] .toggle__knob {
+  transform: translateX(26px);
+  background: linear-gradient(160deg, #ffd0c0, var(--ember-soft));
+}
+.toggle:focus-visible { outline: 2px solid var(--ember-soft); outline-offset: 3px; }
+
+/* range slider */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 150px;
+  height: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.slider::-webkit-slider-runnable-track {
+  height: 8px;
+  clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
+  background:
+    linear-gradient(90deg, var(--ember-deep), var(--ember-soft) 60%, var(--ember-hot)) 0 / var(--val, 50%) 100% no-repeat,
+    rgba(6, 10, 22, .85);
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .2);
+}
+.slider::-moz-range-track {
+  height: 8px;
+  background: rgba(6, 10, 22, .85);
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .2);
+}
+.slider::-moz-range-progress {
+  height: 8px;
+  background: linear-gradient(90deg, var(--ember-deep), var(--ember-soft) 60%, var(--ember-hot));
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 18px;
+  margin-top: -5px;
+  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+  background: linear-gradient(160deg, #ffd0c0, var(--ember-soft));
+  box-shadow: 0 0 8px rgba(255, 48, 24, .5);
+}
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  border: none;
+  border-radius: 0;
+  background: linear-gradient(160deg, #ffd0c0, var(--ember-soft));
+  box-shadow: 0 0 8px rgba(255, 48, 24, .5);
+}
+.slider:focus-visible { outline: 2px solid var(--ember-soft); outline-offset: 4px; }
+.slider:disabled { cursor: default; }
+.slider__val {
+  min-width: 34px;
+  text-align: right;
+  font: 400 14px/1 var(--font-display);
+  color: var(--moon-bright);
+}
+
+/* segmented (handedness) — reuse the leaderboard scope look */
+.seg {
+  display: inline-flex;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  background: rgba(6, 10, 22, .6);
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .18);
+}
+.seg__opt {
+  padding: 8px 16px 9px;
+  font: 700 10.5px/1 var(--font-ui);
+  letter-spacing: .16em;
+  text-indent: .16em;
+  text-transform: uppercase;
+  color: #7286a9;
+  transition: color .2s ease, background .2s ease;
+}
+.seg__opt:hover { color: var(--moon-bright); }
+.seg__opt.is-active {
+  color: var(--flash-cool);
+  background: linear-gradient(165deg, rgba(46, 68, 122, .7), rgba(18, 28, 56, .8));
+}
+.seg__opt:focus-visible { outline: 2px solid var(--ember-soft); outline-offset: 2px; }
+
+/* ============================================================
+   Account
+   ============================================================ */
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 18px;
+  clip-path: polygon(13px 0, calc(100% - 4px) 0, 100% 13px, calc(100% - 13px) 100%, 4px 100%, 0 calc(100% - 13px));
+  background: linear-gradient(165deg, rgba(14, 22, 44, .8), rgba(7, 11, 22, .8));
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .22);
+}
+.account__avatar {
+  width: 46px; height: 46px; flex: none;
+  display: grid; place-items: center;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  background: linear-gradient(160deg, rgba(255, 85, 51, .9), rgba(150, 30, 14, .95));
+  font: 400 20px/1 var(--font-display);
+  color: var(--flash);
+  text-shadow: 0 1px 2px rgba(60, 8, 2, .7);
+}
+.account__avatar.is-shadow {
+  background: linear-gradient(160deg, rgba(90, 108, 140, .6), rgba(40, 52, 78, .8));
+}
+.account__avatar.is-shadow svg { width: 26px; height: 26px; fill: var(--moon-2); }
+.account__body { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.account__nick {
+  font: 400 18px/1 var(--font-display);
+  color: var(--moon-text);
+  text-shadow: 0 1px 0 rgba(4, 6, 14, .9);
+}
+.account__tag {
+  font: 600 12px/1.4 var(--font-ui);
+  letter-spacing: .04em;
+  color: #8ea3c6;
+}
+.account__tag em { font-style: normal; color: var(--ember-hot); }
+.account__actions { display: flex; gap: 10px; flex: none; }
+
+.btn-acc {
+  padding: 11px 18px;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  background: linear-gradient(165deg, rgba(46, 68, 122, .6), rgba(18, 28, 56, .8));
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .3);
+  font: 700 12px/1 var(--font-ui);
+  letter-spacing: .14em;
+  text-indent: .14em;
+  text-transform: uppercase;
+  color: var(--moon-text);
+  white-space: nowrap;
+  transition: background .2s ease, box-shadow .2s ease, transform .15s ease;
+}
+.btn-acc:hover { background: linear-gradient(165deg, rgba(64, 92, 158, .7), rgba(24, 36, 70, .85)); }
+.btn-acc:active { transform: scale(.98); }
+.btn-acc:focus-visible { outline: 2px solid var(--ember-soft); outline-offset: 3px; }
+.btn-acc--primary {
+  background: linear-gradient(165deg, rgba(255, 85, 51, .9), rgba(178, 34, 18, .92));
+  box-shadow: none;
+  color: var(--flash);
+  text-shadow: 0 1px 2px rgba(60, 8, 2, .6);
+}
+.btn-acc--primary:hover { filter: brightness(1.14) drop-shadow(0 0 12px rgba(255, 48, 24, .5)); background: linear-gradient(165deg, rgba(255, 85, 51, .9), rgba(178, 34, 18, .92)); }
+.btn-acc--danger { color: #f0b5ab; }
+.btn-acc--danger:hover { box-shadow: inset 0 0 0 1px rgba(255, 85, 51, .5), 0 0 14px rgba(255, 48, 24, .2); }
+
+/* ============================================================
+   Responsive & reduced motion
+   ============================================================ */
+
+@media (max-width: 720px) {
+  .weapon { grid-template-columns: 1fr; }
+  .stance__cam { grid-template-columns: 1fr; }
+  .cam-frame { max-width: 340px; }
+}
+@media (max-width: 560px) {
+  .dojo__sub { margin-left: 0; }
+  .account { flex-wrap: wrap; }
+  .account__actions { width: 100%; }
+  .btn-acc { flex: 1; text-align: center; }
+  .field { grid-template-columns: 1fr; }
+  .field__control { justify-content: space-between; }
+  .slider { width: 100%; flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cam-frame__live-tag i { animation: none; }
+  .weapon__card::after, .toggle__knob, .weapon__seal { transition: none; }
+}

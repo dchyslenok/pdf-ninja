@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Paper Storm">
+  <defs>
+    <radialGradient id="c-bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#12706b"/>
+      <stop offset="60%" stop-color="#0c4a49"/>
+      <stop offset="100%" stop-color="#062a2c"/>
+    </radialGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#c-bg)"/>
+  <!-- stacked sheets -->
+  <g transform="translate(128 138)">
+    <rect x="-46" y="-58" width="88" height="112" rx="7" fill="#f6f9ff" stroke="#c4cfe0" stroke-width="3" transform="rotate(-11)"/>
+    <rect x="-46" y="-58" width="88" height="112" rx="7" fill="#ffffff" stroke="#c4cfe0" stroke-width="3" transform="rotate(6)"/>
+    <g transform="rotate(6)" stroke="#9fb0c8" stroke-width="4" stroke-linecap="round" opacity="0.8">
+      <line x1="-30" y1="-34" x2="30" y2="-34"/>
+      <line x1="-30" y1="-16" x2="30" y2="-16"/>
+      <line x1="-30" y1="2" x2="30" y2="2"/>
+      <line x1="-30" y1="20" x2="12" y2="20"/>
+    </g>
+  </g>
+  <!-- confetti -->
+  <g>
+    <rect x="30" y="26" width="16" height="10" rx="2" fill="#ff5d73" transform="rotate(24 38 31)"/>
+    <rect x="206" y="40" width="15" height="10" rx="2" fill="#ffd23f" transform="rotate(-18 213 45)"/>
+    <rect x="210" y="150" width="15" height="10" rx="2" fill="#4dd4ac" transform="rotate(30 217 155)"/>
+    <rect x="24" y="150" width="15" height="10" rx="2" fill="#5aa9ff" transform="rotate(-26 31 155)"/>
+    <circle cx="52" cy="96" r="7" fill="#ffd23f"/>
+    <circle cx="200" cy="98" r="7" fill="#ff5d73"/>
+    <circle cx="70" cy="210" r="7" fill="#5aa9ff"/>
+    <circle cx="188" cy="206" r="7" fill="#4dd4ac"/>
+    <rect x="120" y="16" width="16" height="10" rx="2" fill="#c887ff" transform="rotate(12 128 21)"/>
+  </g>
+</svg>

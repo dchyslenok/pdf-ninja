@@ -1,0 +1,118 @@
+/* ============================================================
+   PDF Ninja — Start screen (menu) layout & atmosphere.
+   Parallax layers ported from art-tmp/css/style.css. The ash
+   canvas is replaced by a transparent PixiJS layer (.layer--fx)
+   that renders ash, embers and the katana trail (see pixi/).
+   ============================================================ */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  inset: -1.2%;
+  will-change: transform;
+}
+
+/* cover: fills the screen edge to edge at the art's native proportions —
+   no bars, no distortion; the overflow axis is cropped symmetrically */
+.layer--bg {
+  background: url('../assets/art/bg.png') center 40% / cover no-repeat;
+}
+
+/* Drifting night mist, blended over the art */
+.layer--fog {
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: blur(34px);
+}
+.layer--fog-a {
+  background:
+    radial-gradient(38% 26% at 22% 74%, rgba(64, 96, 168, .17), transparent 70%),
+    radial-gradient(30% 22% at 74% 30%, rgba(88, 120, 190, .12), transparent 70%);
+  animation: fog-drift-a 47s ease-in-out infinite alternate;
+}
+.layer--fog-b {
+  background:
+    radial-gradient(30% 18% at 18% 82%, rgba(255, 64, 32, .07), transparent 70%),
+    radial-gradient(30% 18% at 78% 76%, rgba(255, 64, 32, .07), transparent 70%),
+    radial-gradient(26% 18% at 38% 22%, rgba(60, 90, 160, .14), transparent 70%);
+  animation: fog-drift-b 61s ease-in-out infinite alternate;
+}
+@keyframes fog-drift-a {
+  from { translate: -2.5% 1%; }
+  to   { translate: 2.5% -1.5%; }
+}
+@keyframes fog-drift-b {
+  from { translate: 2% -1%; }
+  to   { translate: -2.5% 1.5%; }
+}
+
+/* Transparent PixiJS canvas layer: ash, embers, katana trail */
+.layer--fx {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.layer--fx canvas { display: block; width: 100%; height: 100%; }
+
+/* Darken the floor so the menu reads over the bright reflections */
+.layer--vignette {
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(6, 8, 16, .55) 0%, transparent 18%),
+    linear-gradient(to top, rgba(4, 5, 12, .82) 0%, rgba(4, 5, 12, .38) 22%, transparent 44%),
+    radial-gradient(120% 90% at 50% 40%, transparent 62%, rgba(4, 5, 12, .5) 100%);
+}
+
+/* ---------- HUD — top-right corner: sound + auth ---------- */
+
+.hud-top {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding: clamp(14px, 2.4vh, 26px) clamp(16px, 2.4vw, 30px);
+  z-index: 10;
+}
+
+.hud-top__group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- Main menu — bottom center ---------- */
+
+.menu {
+  position: fixed;
+  left: 0; right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 3vh, 30px);
+  padding-bottom: clamp(18px, 3.6vh, 38px);
+}
+
+/* ---------- Music attribution (koto theme, Classic mode) — bottom-left ------ */
+.music-credit {
+  position: fixed;
+  left: clamp(16px, 2.4vw, 30px);
+  bottom: clamp(14px, 2.4vh, 26px);
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+}
+.music-credit__note {
+  font: 600 11px/1 var(--font-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ui-faint);
+}
+

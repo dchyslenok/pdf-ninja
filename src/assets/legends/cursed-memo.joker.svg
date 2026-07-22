@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Cursed Memo">
+  <defs>
+    <radialGradient id="j-bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#3a1d5c"/>
+      <stop offset="55%" stop-color="#21123a"/>
+      <stop offset="100%" stop-color="#0f0820"/>
+    </radialGradient>
+    <linearGradient id="j-note" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c8ff5a"/>
+      <stop offset="100%" stop-color="#8fce2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#j-bg)"/>
+  <!-- sickly glow -->
+  <circle cx="128" cy="122" r="98" fill="#8fff3a" opacity="0.12"/>
+  <!-- sticky memo with a curled corner -->
+  <g transform="translate(128 128)">
+    <path fill="url(#j-note)" stroke="#5c8f16" stroke-width="3"
+      d="M-64 -66 L64 -66 L64 44 L44 64 L-64 64 Z"/>
+    <path fill="#6ba024" stroke="#5c8f16" stroke-width="3" d="M64 44 L44 64 L44 44 Z"/>
+    <!-- mischievous grin face -->
+    <g fill="#20331a">
+      <path d="M-34 -20 L-8 -6 L-34 4 Z"/>
+      <path d="M34 -20 L8 -6 L34 4 Z"/>
+    </g>
+    <path fill="none" stroke="#20331a" stroke-width="7" stroke-linecap="round"
+      d="M-38 24 Q0 58 38 24"/>
+    <path fill="#20331a" d="M-38 24 Q0 58 38 24 L28 24 Q0 44 -28 24 Z"/>
+    <!-- little horns of a trickster -->
+    <path fill="#5c8f16" d="M-58 -66 L-46 -84 L-38 -66 Z"/>
+    <path fill="#5c8f16" d="M58 -66 L46 -84 L38 -66 Z"/>
+  </g>
+</svg>

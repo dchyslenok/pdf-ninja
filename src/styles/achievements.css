@@ -1,0 +1,238 @@
+/* ============================================================
+   pdf ninja — achievements: clan-seal badge, unlock toast,
+   progress bar, next-goal. Builds on tokens.css. Ported from
+   the design prototype (art-tmp/css/achievements.css).
+   ============================================================ */
+
+/* ---------- badge: the clan seal ---------- */
+
+.ach-badge {
+  --sz: 48px;
+  position: relative;
+  width: var(--sz);
+  height: var(--sz);
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--ink, var(--moonlight));
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  background: linear-gradient(160deg, var(--edge), rgba(127, 168, 216, .1) 55%, var(--edge));
+  filter: drop-shadow(0 0 8px var(--glow));
+}
+.ach-badge::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  background:
+    radial-gradient(120% 120% at 50% 115%, var(--glow), transparent 60%),
+    linear-gradient(170deg, #131f3a 0%, #0a1121 60%, #080d1a 100%);
+}
+.ach-badge svg { position: relative; }
+
+.ach-badge--legendary { animation: seal-breathe 2.6s ease-in-out infinite; }
+@keyframes seal-breathe {
+  0%, 100% { filter: drop-shadow(0 0 6px var(--glow)); }
+  50%      { filter: drop-shadow(0 0 16px var(--glow)); }
+}
+
+.ach-badge.is-locked {
+  filter: none;
+  animation: none;
+  background: linear-gradient(160deg, rgba(127, 168, 216, .22), rgba(127, 168, 216, .08));
+  color: #4a5b7e;
+}
+
+/* ---------- rarity tag ---------- */
+
+.ach-rarity {
+  font: 700 10px/1 var(--font-ui);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  font-style: normal;
+}
+.ach-rarity--common    { color: var(--moon-3); }
+.ach-rarity--rare      { color: #aecdf2; }
+.ach-rarity--epic      { color: var(--ember-soft); }
+.ach-rarity--legendary { color: var(--ember-hot); text-shadow: 0 0 8px rgba(255, 120, 80, .6); }
+
+/* ---------- unlock toast (quiet zone: bottom-right) ---------- */
+
+.ach-toasts {
+  position: fixed;
+  right: 18px;
+  bottom: 46px;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.ach-toast {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: min(320px, calc(100vw - 36px));
+  padding: 11px 16px 11px 11px;
+  overflow: hidden;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  background: linear-gradient(165deg, rgba(19, 31, 58, .95), rgba(8, 13, 26, .95));
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .3);
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity .3s ease, transform .35s cubic-bezier(.2, .9, .3, 1.2);
+}
+.ach-toast.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.ach-toast__text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.ach-toast__text b {
+  font: 700 10px/1 var(--font-ui);
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--ui-dim);
+}
+.ach-toast__text i {
+  font: 400 15px/1.15 var(--font-display);
+  font-style: normal;
+  color: var(--moon-text);
+  text-shadow: 0 1px 0 rgba(4, 6, 14, .9);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* the ritual escalates with rarity */
+.ach-toast--epic {
+  box-shadow: inset 0 0 0 1px rgba(255, 85, 51, .55);
+}
+.ach-toast--legendary {
+  box-shadow: inset 0 0 0 1px rgba(255, 177, 153, .8), 0 0 26px rgba(255, 90, 50, .35);
+  background: linear-gradient(165deg, rgba(30, 36, 62, .96), rgba(14, 15, 28, .96));
+}
+.ach-toast--legendary .ach-toast__text b {
+  color: var(--ember-hot);
+  text-shadow: 0 0 8px rgba(255, 120, 80, .5);
+}
+.ach-toast--legendary .ach-toast__slash {
+  animation-iteration-count: 2 !important;
+}
+
+/* the granting ritual: one blade pass over the seal */
+.ach-toast__slash {
+  position: absolute;
+  top: -60%;
+  left: -30%;
+  width: 22%;
+  height: 220%;
+  transform: rotate(22deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 90, 50, .3) 30%, rgba(255, 220, 200, .85) 50%, rgba(255, 90, 50, .3) 70%, transparent);
+  filter: blur(3px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+.ach-toast.is-in .ach-toast__slash { animation: slash-sweep .55s cubic-bezier(.5, 0, .3, 1) .1s; }
+@keyframes slash-sweep {
+  0%   { left: -30%; opacity: 0; }
+  20%  { opacity: 1; }
+  100% { left: 120%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ach-toast { transform: none; transition: opacity .2s ease; }
+  .ach-toast.is-in .ach-toast__slash { animation: none; opacity: 0; }
+  .ach-badge--legendary { animation: none; }
+}
+
+/* ---------- mini progress bar (ladders / next goal) ---------- */
+
+.ach-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+}
+.ach-progress__track {
+  flex: 1;
+  height: 5px;
+  clip-path: polygon(2.5px 0, 100% 0, calc(100% - 2.5px) 100%, 0 100%);
+  background: rgba(6, 10, 22, .8);
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .18);
+  overflow: hidden;
+}
+.ach-progress__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ember-deep), var(--ember-soft) 60%, var(--ember-hot));
+  box-shadow: 0 0 8px rgba(255, 48, 24, .5);
+}
+.ach-progress__num {
+  font: 600 11px/1 var(--font-ui);
+  letter-spacing: .06em;
+  color: var(--ui-dim);
+  white-space: nowrap;
+}
+
+/* ---------- next-goal block (game over + wall) ---------- */
+
+.next-goal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 11px 14px 11px 11px;
+  text-align: left;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  background: rgba(6, 10, 22, .55);
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .22);
+}
+.next-goal__body { flex: 1; min-width: 0; display: grid; gap: 5px; }
+.next-goal__label {
+  font: 700 10px/1 var(--font-ui);
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--ui-dim);
+}
+.next-goal__name {
+  font: 400 15px/1.15 var(--font-display);
+  color: var(--moon-text);
+}
+
+/* ---------- earned-this-run chips (game over) ---------- */
+
+.ach-earned {
+  margin: 4px 0 18px;
+  display: grid;
+  gap: 8px;
+}
+.ach-earned__label {
+  font: 700 10px/1 var(--font-ui);
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--ui-dim);
+}
+.ach-earned__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.ach-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  background: rgba(6, 10, 22, .6);
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .24);
+  font: 400 13px/1.1 var(--font-display);
+  color: var(--moon-text);
+}

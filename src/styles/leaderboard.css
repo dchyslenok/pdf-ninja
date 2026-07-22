@@ -1,0 +1,670 @@
+/* ============================================================
+   PDF Ninja — The Ascent (leaderboard).
+   Not a table, not a podium: one forged ledger that climbs.
+   Ceremony escalates toward the apex, score = the reach of a
+   blade cut. Field is cool steel; heat gathers only at the
+   summit and on YOU — red stays scarce.
+
+   Two disciplines (separate metrics):
+     · Way of the Blade  — mouse / cursor
+     · Way of the Hand   — camera / gesture
+   Two identities:
+     · clan   — signed in, name carved in steel, ranked
+     · shadow — a guest, this browser only, off the global board
+
+   Ported 1:1 from the design prototype (art-tmp/css/ladder.css).
+   Scene/layer/vignette/.layer--fx come from the shared styles.
+   ============================================================ */
+
+/* ---------- backdrop (matches the seal wall) ---------- */
+
+.ladder-bg {
+  background: url('../assets/art/bg.png') center 55% / cover no-repeat;
+  filter: blur(11px) brightness(.36) saturate(.82);
+  scale: 1.06;
+}
+
+/* ---------- scroll region ---------- */
+
+.ladder {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: clamp(18px, 3.5vh, 40px) 0 128px;
+  outline: none;
+}
+.ladder:focus-visible { box-shadow: inset 0 0 0 2px var(--ember-soft); }
+
+.ladder__inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 44px);
+}
+
+/* ---------- header ---------- */
+
+.ladder__head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 4px;
+}
+
+.ladder__title {
+  font: 400 clamp(24px, 4vh, 32px)/1.1 var(--font-display);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--moon-text);
+  text-shadow: 0 2px 0 rgba(4, 6, 14, .85), 0 0 22px rgba(127, 168, 216, .3);
+}
+
+.ladder__sub {
+  margin: 2px 0 0 60px;
+  font: 600 12.5px/1.5 var(--font-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ui-dim);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+}
+.ladder__sub em { font-style: normal; color: #b9c8e6; }
+
+/* ============================================================
+   Discipline switch — the hero axis. Two forged tabs; the
+   active one lit by a growing ember blade (the signature).
+   ============================================================ */
+
+.disc {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0 6px;
+}
+
+.disc__tab {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 18px;
+  text-align: left;
+  clip-path: polygon(13px 0, calc(100% - 4px) 0, 100% 13px, calc(100% - 13px) 100%, 4px 100%, 0 calc(100% - 13px));
+  background: linear-gradient(163deg, rgba(127, 168, 216, .28), rgba(127, 168, 216, .07) 52%, rgba(127, 168, 216, .2));
+  transition: background .25s ease, filter .25s ease;
+}
+.disc__tab::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  z-index: 0;
+  clip-path: polygon(12.3px 0, calc(100% - 3.6px) 0, 100% 12.3px, calc(100% - 12.3px) 100%, 3.6px 100%, 0 calc(100% - 12.3px));
+  background: linear-gradient(168deg, #141f3a 0%, #0a1020 58%, #080d1a 100%);
+  transition: background .25s ease;
+}
+.disc__tab > * { position: relative; z-index: 1; }
+
+.disc__ic {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  fill: #8ea6cc;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .8));
+  transition: fill .25s ease, filter .25s ease;
+}
+.disc__txt { display: grid; gap: 3px; min-width: 0; }
+.disc__name {
+  font: 400 16px/1 var(--font-display);
+  letter-spacing: .04em;
+  color: var(--moon-bright);
+  text-shadow: 0 1px 0 rgba(4, 6, 14, .9);
+  transition: color .25s ease;
+}
+.disc__mode {
+  font: 700 10px/1 var(--font-ui);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ui-note);
+}
+/* growing ember blade under the active tab — same cue as .btn-nav */
+.disc__tab::after {
+  content: '';
+  position: absolute;
+  left: 14px; right: 14px;
+  bottom: 6px;
+  height: 2px;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent, var(--ember-soft) 26%, var(--ember-hot) 50%, var(--ember-soft) 74%, transparent);
+  box-shadow: 0 0 10px rgba(255, 48, 24, .8);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+}
+.disc__tab:hover .disc__name { color: var(--moon-text); }
+.disc__tab:hover .disc__ic { fill: var(--moon-bright); }
+
+.disc__tab.is-active { filter: drop-shadow(0 0 16px rgba(255, 48, 24, .12)); }
+.disc__tab.is-active::before {
+  background:
+    radial-gradient(120% 130% at 50% 120%, rgba(255, 60, 28, .16), transparent 58%),
+    linear-gradient(168deg, #1b2340 0%, #0d1120 58%, #0a0e1c 100%);
+}
+.disc__tab.is-active .disc__ic { fill: var(--ember-hot); filter: drop-shadow(0 0 8px rgba(255, 90, 50, .55)); }
+.disc__tab.is-active .disc__name { color: var(--flash); }
+.disc__tab.is-active .disc__mode { color: var(--ember-dim); }
+.disc__tab.is-active::after { transform: scaleX(1); }
+.disc__tab:focus-visible { outline: 2px solid var(--ember-soft); outline-offset: 3px; }
+
+/* ---------- board sub-bar: scope + column hint ---------- */
+
+.board__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 10px;
+}
+
+.board__count {
+  font: 700 11px/1 var(--font-ui);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--moon-3);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+}
+.board__count em { font-style: normal; color: var(--ember-hot); }
+
+/* quiet secondary axis: season vs all-time */
+.scope {
+  display: inline-flex;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  background: rgba(6, 10, 22, .6);
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .18);
+}
+.scope__opt {
+  padding: 7px 15px 8px;
+  font: 700 10.5px/1 var(--font-ui);
+  letter-spacing: .18em;
+  text-indent: .18em;
+  text-transform: uppercase;
+  color: #7286a9;
+  transition: color .2s ease, background .2s ease;
+}
+.scope__opt:hover { color: var(--moon-bright); }
+.scope__opt.is-active {
+  color: var(--flash-cool);
+  background: linear-gradient(165deg, rgba(46, 68, 122, .7), rgba(18, 28, 56, .8));
+}
+.scope__opt:focus-visible { outline: 2px solid var(--ember-soft); outline-offset: 2px; }
+
+/* ============================================================
+   The board — one continuous ascent
+   ============================================================ */
+
+.board {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  --edge: rgba(127, 168, 216, .32);
+  --heat: transparent;
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px 42px minmax(0, 1fr) clamp(96px, 24%, 210px) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 18px 11px 12px;
+  clip-path: polygon(12px 0, calc(100% - 4px) 0, 100% 12px, calc(100% - 12px) 100%, 4px 100%, 0 calc(100% - 12px));
+  background: linear-gradient(163deg, var(--edge), rgba(127, 168, 216, .06) 52%, var(--edge));
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, .45)) drop-shadow(0 0 10px var(--heat));
+  animation: row-in .42s cubic-bezier(.2, .9, .3, 1.15) both calc(var(--i) * 34ms);
+  transition: translate .16s ease, filter .25s ease;
+}
+@keyframes row-in {
+  from { opacity: 0; translate: 0 10px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+.row::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  z-index: 0;
+  clip-path: polygon(11.3px 0, calc(100% - 3.6px) 0, 100% 11.3px, calc(100% - 11.3px) 100%, 3.6px 100%, 0 calc(100% - 11.3px));
+  background: linear-gradient(168deg, #131e39 0%, #0b1122 56%, #080d1a 100%);
+}
+.row > * { position: relative; z-index: 1; }
+.row:hover { translate: 0 -2px; }
+
+/* rank numeral */
+.row__rank {
+  justify-self: center;
+  font: 400 20px/1 var(--font-display);
+  color: #8496ba;
+  text-shadow: 0 1px 0 rgba(4, 6, 14, .9);
+  text-align: center;
+}
+
+/* medallion for the top three (reuse the clan-seal octagon) */
+.row__medal {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  background: linear-gradient(160deg, var(--medal-edge), rgba(127, 168, 216, .12) 55%, var(--medal-edge));
+  font: 400 17px/1 var(--font-display);
+  color: var(--medal-ink);
+  filter: drop-shadow(0 0 8px var(--medal-glow));
+}
+.row__medal::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  background:
+    radial-gradient(120% 120% at 50% 118%, var(--medal-glow), transparent 60%),
+    linear-gradient(170deg, #141f3a 0%, #0a1121 60%, #080d1a 100%);
+  z-index: 0;
+}
+.row__medal span { position: relative; z-index: 1; }
+
+/* avatar */
+.row__ava {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  /* cold steel by default — the field stays cool, red is scarce */
+  background: linear-gradient(160deg, rgba(127, 168, 216, .20), rgba(38, 56, 94, .34));
+  font: 400 15px/1 var(--font-display);
+  color: var(--moon-bright);
+  text-shadow: 0 1px 2px rgba(4, 8, 20, .75);
+}
+.row__ava svg { width: 20px; height: 20px; }
+
+/* heat only where it is earned — the summit (#1) and the viewer's own row */
+.row--gold .row__ava,
+.row--you .row__ava,
+.standing:not(.is-shadow) .row__ava {
+  background: linear-gradient(160deg, var(--ember-soft), var(--ember-deep));
+  color: var(--flash);
+  text-shadow: 0 1px 2px rgba(60, 8, 2, .7);
+}
+
+/* name + identity meta */
+.row__id { min-width: 0; }
+.row__name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 400 15.5px/1.1 var(--font-display);
+  color: var(--moon-text);
+  text-shadow: 0 1px 0 rgba(4, 6, 14, .9);
+}
+.row__name-txt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row__meta {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 10px/1 var(--font-ui);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--moon-meta);
+}
+.row__meta em { font-style: normal; }
+
+/* provider mark for clan members */
+.row__prov {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .92);
+}
+.row__prov svg { width: 12px; height: 12px; display: block; }
+
+/* "YOU" tag */
+.tag-you {
+  padding: 3px 7px 4px;
+  clip-path: polygon(3px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0 100%, 0 3px);
+  font: 700 8.5px/1 var(--font-ui);
+  letter-spacing: .24em;
+  text-indent: .24em;
+  color: #ffd9cd;
+  background: linear-gradient(165deg, rgba(255, 85, 51, .9), rgba(140, 26, 12, .95));
+  box-shadow: 0 0 8px rgba(255, 48, 24, .35);
+}
+
+/* the reach: score rendered as a blade cut. Field is cool
+   steel; only the apex and YOU burn ember. */
+.row__reach {
+  position: relative;
+  height: 8px;
+  clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
+  background: rgba(6, 10, 22, .8);
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .16);
+  overflow: hidden;
+}
+.row__reach-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transform: scaleX(var(--reach, 0));
+  background: linear-gradient(90deg, rgba(90, 120, 170, .5), var(--moonlight));
+  animation: reach-grow .6s cubic-bezier(.3, .9, .3, 1) both calc(var(--i) * 34ms + .1s);
+}
+@keyframes reach-grow {
+  from { transform: scaleX(0); }
+}
+
+/* score */
+.row__score {
+  justify-self: end;
+  text-align: right;
+  font: 400 19px/1 var(--font-display);
+  color: var(--moon-text);
+  text-shadow: 0 1px 0 rgba(4, 6, 14, .9);
+  white-space: nowrap;
+}
+.row__score small {
+  display: block;
+  margin-top: 3px;
+  font: 700 9.5px/1 var(--font-ui);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--moon-meta);
+}
+
+/* ============================================================
+   Rank heat — ceremony escalates toward the summit
+   ============================================================ */
+
+/* bronze — #3 */
+.row--bronze {
+  --edge: rgba(127, 168, 216, .5);
+  --medal-edge: rgba(174, 205, 242, .8);
+  --medal-glow: rgba(127, 168, 216, .45);
+  --medal-ink: #dbe7fa;
+}
+.row--bronze .row__reach-fill { background: linear-gradient(90deg, rgba(90, 120, 170, .5), #aecbee); }
+
+/* silver — #2 */
+.row--silver {
+  --edge: rgba(200, 216, 244, .7);
+  --medal-edge: rgba(220, 232, 250, .95);
+  --medal-glow: rgba(160, 195, 240, .55);
+  --medal-ink: #eef4ff;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.row--silver .row__reach-fill { background: linear-gradient(90deg, rgba(120, 140, 178, .55), var(--ember-soft)); }
+.row--silver .row__name { font-size: 16.5px; }
+
+/* gold — #1: white-hot forged plate, the only true fire */
+.row--gold {
+  --edge: rgba(255, 177, 153, 1);
+  --heat: rgba(255, 90, 50, .4);
+  --medal-edge: rgba(255, 190, 165, 1);
+  --medal-glow: rgba(255, 120, 80, .7);
+  --medal-ink: var(--flash);
+  padding: 18px 20px 18px 14px;
+  animation-name: row-in, gold-breathe;
+  animation-duration: .42s, 3.4s;
+  animation-timing-function: cubic-bezier(.2, .9, .3, 1.15), ease-in-out;
+  animation-iteration-count: 1, infinite;
+  animation-delay: calc(var(--i) * 34ms), .6s;
+}
+@keyframes gold-breathe {
+  0%, 100% { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5)) drop-shadow(0 0 10px rgba(255, 90, 50, .3)); }
+  50%      { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5)) drop-shadow(0 0 22px rgba(255, 90, 50, .55)); }
+}
+.row--gold::before {
+  background:
+    radial-gradient(130% 140% at 50% 120%, rgba(255, 60, 28, .2), transparent 60%),
+    linear-gradient(168deg, #1e2340 0%, #10121f 58%, #0b0d1a 100%);
+}
+.row--gold .row__medal { width: 44px; height: 44px; font-size: 20px; }
+.row--gold .row__name { font-size: 19px; color: var(--flash); }
+.row--gold .row__score { font-size: 23px; color: var(--flash); }
+.row--gold .row__reach { height: 9px; }
+.row--gold .row__reach-fill {
+  background: linear-gradient(90deg, var(--ember-soft), var(--ember-hot) 70%, #fff);
+  box-shadow: 0 0 12px rgba(255, 80, 40, .8);
+}
+/* a light sweep runs across the champion's steel now and then */
+.row--gold::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -30%;
+  width: 24%;
+  height: 180%;
+  transform: rotate(22deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 220, 200, .3) 50%, transparent);
+  filter: blur(4px);
+  animation: gold-sheen 5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+@keyframes gold-sheen {
+  0%, 58%   { left: -30%; opacity: 0; }
+  64%       { opacity: 1; }
+  80%, 100% { left: 108%; opacity: 0; }
+}
+
+/* ============================================================
+   The viewer — YOU, wherever you stand
+   ============================================================ */
+
+/* an in-board clan member who is you */
+.row--you {
+  --edge: rgba(255, 85, 51, .85);
+}
+.row--you:not(.row--gold) .row__reach-fill {
+  background: linear-gradient(90deg, rgba(178, 34, 18, .8), var(--ember-soft) 70%, var(--ember-hot));
+  box-shadow: 0 0 10px rgba(255, 48, 24, .5);
+}
+.row--you::before {
+  background:
+    radial-gradient(120% 130% at 50% 120%, rgba(255, 60, 28, .12), transparent 58%),
+    linear-gradient(168deg, #1a2138 0%, #0c1120 58%, #090e1c 100%);
+}
+
+/* guest / shadow entry — nameless, off the global board */
+.row--shadow { --edge: rgba(127, 168, 216, .28); }
+.row--shadow .row__ava {
+  background: linear-gradient(160deg, rgba(90, 108, 140, .6), rgba(40, 52, 78, .8));
+  color: var(--moon-2);
+}
+.row--shadow .row__ava svg { fill: var(--moon-2); }
+.row--shadow .row__name { color: var(--ui-dim); }
+
+/* ============================================================
+   Pinned "your standing" — always visible at the foot
+   ============================================================ */
+
+.standing {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  z-index: 20;
+  width: min(880px, 100%);
+  padding: 0 clamp(16px, 4vw, 44px) clamp(14px, 2.4vh, 22px);
+  pointer-events: none;
+}
+.standing[hidden] { display: none; }
+/* rows dissolve into the dark before the pinned plate instead of bleeding through its edge */
+.standing::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 210px;
+  background: linear-gradient(to top, var(--ink) 34%, rgba(6, 8, 16, .72) 62%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.standing__plate {
+  z-index: 1;
+  position: relative;
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: 46px 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px 12px 12px;
+  clip-path: polygon(13px 0, calc(100% - 4px) 0, 100% 13px, calc(100% - 13px) 100%, 4px 100%, 0 calc(100% - 13px));
+  background: linear-gradient(163deg, rgba(255, 85, 51, .7), rgba(127, 168, 216, .12) 55%, rgba(255, 85, 51, .5));
+  filter: drop-shadow(0 -6px 22px rgba(0, 0, 0, .6)) drop-shadow(0 0 16px rgba(255, 48, 24, .18));
+}
+.standing__plate::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  z-index: 0;
+  clip-path: polygon(12.3px 0, calc(100% - 3.6px) 0, 100% 12.3px, calc(100% - 12.3px) 100%, 3.6px 100%, 0 calc(100% - 12.3px));
+  background:
+    radial-gradient(130% 130% at 50% 120%, rgba(255, 60, 28, .14), transparent 58%),
+    linear-gradient(168deg, #16203c 0%, #0b1122 58%, #090e1c 100%);
+}
+.standing__plate > * { position: relative; z-index: 1; }
+
+/* shadow (guest) variant — cool, dashed, provisional */
+.standing__plate.is-shadow {
+  background: linear-gradient(163deg, rgba(127, 168, 216, .4), rgba(127, 168, 216, .1) 55%, rgba(127, 168, 216, .3));
+  filter: drop-shadow(0 -6px 22px rgba(0, 0, 0, .6));
+}
+.standing__plate.is-shadow::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  z-index: 1;
+  clip-path: polygon(11px 0, calc(100% - 3.6px) 0, 100% 11px, calc(100% - 11px) 100%, 3.6px 100%, 0 calc(100% - 11px));
+  border: 1px dashed rgba(127, 168, 216, .38);
+  pointer-events: none;
+}
+
+.standing__rank {
+  justify-self: center;
+  text-align: center;
+  font: 400 20px/1 var(--font-display);
+  color: var(--moon-bright);
+  text-shadow: 0 1px 0 rgba(4, 6, 14, .9);
+}
+.standing__rank small {
+  display: block;
+  margin-top: 3px;
+  font: 700 8px/1 var(--font-ui);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--moon-3);
+}
+.standing .row__ava { justify-self: center; }
+
+.standing__id { min-width: 0; }
+.standing__name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 400 16px/1.1 var(--font-display);
+  color: var(--moon-text);
+  text-shadow: 0 1px 0 rgba(4, 6, 14, .9);
+}
+.standing__note {
+  margin-top: 4px;
+  font: 600 11px/1.4 var(--font-ui);
+  letter-spacing: .04em;
+  color: var(--moon-2);
+}
+.standing__note em { font-style: normal; color: var(--ember-hot); }
+
+/* the call to carve your name */
+.btn-carve {
+  position: relative;
+  padding: 11px 20px;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  background: linear-gradient(165deg, rgba(255, 85, 51, .9), rgba(178, 34, 18, .92));
+  font: 700 12.5px/1 var(--font-ui);
+  letter-spacing: .16em;
+  text-indent: .16em;
+  text-transform: uppercase;
+  color: var(--flash);
+  text-shadow: 0 1px 2px rgba(60, 8, 2, .6);
+  white-space: nowrap;
+  transition: filter .2s ease, transform .15s ease;
+}
+.btn-carve:hover { filter: brightness(1.14) drop-shadow(0 0 12px rgba(255, 48, 24, .5)); }
+.btn-carve:active { transform: scale(.97); }
+.btn-carve:focus-visible { outline: 2px solid var(--ember-hot); outline-offset: 3px; }
+
+/* score on a signed-in viewer's standing */
+.standing__score {
+  justify-self: end;
+  text-align: right;
+  font: 400 20px/1 var(--font-display);
+  color: var(--flash);
+  text-shadow: 0 1px 0 rgba(4, 6, 14, .9);
+}
+.standing__score small {
+  display: block;
+  margin-top: 3px;
+  font: 700 9px/1 var(--font-ui);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ember-dim);
+}
+
+/* ============================================================
+   Empty / loading / transition
+   ============================================================ */
+
+.board.is-swapping { opacity: 0; transition: opacity .12s ease; }
+
+.board__empty {
+  padding: 40px 12px;
+  text-align: center;
+  font: 600 13px/1.6 var(--font-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--moon-meta);
+}
+
+/* ============================================================
+   Responsive & reduced motion
+   ============================================================ */
+
+@media (max-width: 620px) {
+  .disc { flex-direction: column; }
+  .disc__tab { padding: 12px 15px; }
+  .row {
+    grid-template-columns: 38px 34px minmax(0, 1fr) auto;
+    gap: 11px;
+    padding: 10px 14px 10px 10px;
+  }
+  .row__reach { display: none; }
+  .row__meta { letter-spacing: .1em; }
+  .standing__plate { grid-template-columns: 40px 34px minmax(0, 1fr) auto; gap: 11px; }
+  .btn-carve { padding: 10px 14px; letter-spacing: .1em; }
+  .ladder__sub { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row, .row__reach-fill, .row--gold { animation: none; }
+  .row--gold::after { animation: none; opacity: 0; }
+  .board.is-swapping { transition: none; }
+}

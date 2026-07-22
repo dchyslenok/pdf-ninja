@@ -1,0 +1,287 @@
+/* ============================================================
+   pdf ninja — the Seal Wall (achievements collection).
+   Dense wall of compact steel tiles: badge, short caption,
+   inline progress, lived rarity. Ported from art-tmp/css/shrine.css.
+   ============================================================ */
+
+.shrine-bg {
+  background: url('../assets/art/bg-game.png') center 60% / cover no-repeat;
+  filter: blur(10px) brightness(.4) saturate(.85);
+  scale: 1.06;
+}
+
+.shrine {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: clamp(18px, 3.5vh, 40px) 0 70px;
+  outline: none;
+}
+.shrine:focus-visible { box-shadow: inset 0 0 0 2px var(--ember-soft); }
+
+.shrine__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 48px);
+}
+
+/* ---------- header ---------- */
+
+.shrine__head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+.shrine__title {
+  font: 400 clamp(24px, 4vh, 32px)/1.1 var(--font-display);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--moon-text);
+  text-shadow: 0 2px 0 rgba(4, 6, 14, .85), 0 0 22px rgba(127, 168, 216, .3);
+}
+.shrine__stamp {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.shrine__stamp-seal {
+  display: grid;
+  place-items: center;
+  min-width: 56px;
+  height: 50px;
+  padding: 0 12px;
+  clip-path: polygon(12px 0, calc(100% - 4px) 0, 100% 12px, calc(100% - 12px) 100%, 4px 100%, 0 calc(100% - 12px));
+  background: linear-gradient(163deg, rgba(255, 85, 51, .85), rgba(140, 26, 12, .95));
+  box-shadow: inset 0 1px 0 rgba(255, 200, 180, .35), inset 0 -6px 14px rgba(60, 8, 2, .55);
+  filter: drop-shadow(0 0 14px rgba(255, 48, 24, .35));
+  font: 400 18px/1 var(--font-display);
+  color: var(--flash);
+  text-shadow: 0 1px 2px rgba(60, 8, 2, .8);
+}
+.shrine__stamp-seal.is-bare {
+  background: linear-gradient(163deg, rgba(127, 168, 216, .28), rgba(38, 56, 94, .5));
+  box-shadow: inset 0 1px 0 rgba(200, 220, 255, .25), inset 0 -6px 14px rgba(6, 10, 22, .6);
+  filter: none;
+  color: var(--moon-bright);
+  text-shadow: 0 1px 2px rgba(4, 8, 20, .8);
+}
+.shrine__stamp-text {
+  font: 600 12px/1.5 var(--font-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--moon-2);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+  max-width: 220px;
+}
+
+.shrine__goal { margin: 14px 0 6px; max-width: 460px; }
+.shrine__goal .next-goal { margin: 0; }
+
+/* ---------- sections ---------- */
+
+.rack { margin-top: 26px; }
+.rack__sign {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+  font: 400 17px/1 var(--font-display);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--moonlight);
+  text-shadow: 0 1px 3px rgba(4, 6, 14, .95);
+}
+.rack__count {
+  font: 700 11px/1 var(--font-ui);
+  letter-spacing: .2em;
+  color: #8496ba;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+}
+.rack__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  gap: 12px;
+}
+
+/* ---------- compact seal tile ---------- */
+
+.ema {
+  --edge: rgba(127, 168, 216, .45);
+  --glow: transparent;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  min-height: 172px;
+  padding: 16px 11px 13px;
+  clip-path: polygon(13px 0, calc(100% - 4px) 0, 100% 13px, calc(100% - 13px) 100%, 4px 100%, 0 calc(100% - 13px));
+  background: linear-gradient(163deg, var(--edge), rgba(127, 168, 216, .1) 48%, var(--edge));
+  animation: seal-in .45s cubic-bezier(.2, .9, .3, 1.15) both calc(var(--i) * 22ms);
+  transition: translate .18s ease, filter .25s ease;
+}
+@keyframes seal-in {
+  from { opacity: 0; translate: 0 12px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+.ema::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  z-index: 0;
+  clip-path: polygon(12.3px 0, calc(100% - 3.6px) 0, 100% 12.3px, calc(100% - 12.3px) 100%, 3.6px 100%, 0 calc(100% - 12.3px));
+  background:
+    radial-gradient(110% 80% at 50% -8%, rgba(127, 168, 216, .16), transparent 55%),
+    linear-gradient(168deg, #16223f 0%, #0b1224 55%, #080d1a 100%);
+}
+.ema > * { position: relative; z-index: 1; }
+.ema { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5)) drop-shadow(0 0 10px var(--glow)); }
+.ema:hover {
+  translate: 0 -3px;
+  filter: drop-shadow(0 9px 18px rgba(0, 0, 0, .55)) drop-shadow(0 0 14px var(--glow));
+}
+
+.ema__name {
+  font: 400 13.5px/1.3 var(--font-display);
+  font-style: normal;
+  text-align: center;
+  color: var(--moon-text);
+  text-shadow: 0 1px 0 rgba(4, 6, 14, .9);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ema__cap {
+  font: 500 11.5px/1.5 var(--font-ui);
+  letter-spacing: .03em;
+  text-align: center;
+  color: var(--moon-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ema__cap.is-hint { font-style: italic; color: #a9bad9; }
+
+.ema .ach-progress { width: 100%; margin-top: auto; }
+.ema .ach-progress__track { height: 7px; }
+.ema .ach-progress__num { font-size: 11.5px; letter-spacing: .04em; }
+
+.ema__meta {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font: 700 10.5px/1 var(--font-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--moon-meta);
+  white-space: nowrap;
+}
+.ema .ach-progress + .ema__meta { margin-top: 0; }
+.ema__meta em { font-style: normal; }
+
+/* ---------- states ---------- */
+
+.ema.is-open::before {
+  background:
+    radial-gradient(110% 80% at 50% -8%, rgba(127, 168, 216, .22), transparent 55%),
+    radial-gradient(120% 130% at 50% 120%, var(--glow), transparent 58%),
+    linear-gradient(168deg, #1b2947 0%, var(--steel-dim) 55%, #0a0f1e 100%);
+}
+.ema.is-locked {
+  background: linear-gradient(163deg, rgba(127, 168, 216, .2), rgba(127, 168, 216, .06) 48%, rgba(127, 168, 216, .16));
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5));
+}
+.ema.is-locked .ema__name { color: #7d8db0; }
+.ema.is-locked .ach-badge { opacity: .55; }
+
+.ema--legendary.is-open::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -30%;
+  width: 26%;
+  height: 180%;
+  transform: rotate(22deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 220, 200, .26) 50%, transparent);
+  filter: blur(4px);
+  animation: seal-sheen 4.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+@keyframes seal-sheen {
+  0%, 55%  { left: -30%; opacity: 0; }
+  62%      { opacity: 1; }
+  78%, 100% { left: 108%; opacity: 0; }
+}
+
+.ema.is-veiled { opacity: .55; }
+.ema.is-veiled .ema__name { color: #5f6f93; letter-spacing: .2em; }
+
+.ema__wax {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #ff8d6b 0%, #d23418 38%, #8e1d0c 78%, #6d150a 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .6), 0 0 9px rgba(255, 48, 24, .35), inset 0 -2px 3px rgba(60, 8, 2, .7);
+  z-index: 2;
+}
+.ema__wax::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  clip-path: polygon(50% 0, 61% 35%, 100% 50%, 61% 65%, 50% 100%, 39% 65%, 0 50%, 39% 35%);
+  background: rgba(255, 220, 205, .55);
+}
+
+.ema__secret-tag {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  padding: 3px 6px 4px;
+  clip-path: polygon(3px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0 100%, 0 3px);
+  font: 700 7.5px/1 var(--font-ui);
+  letter-spacing: .24em;
+  text-indent: .24em;
+  text-transform: uppercase;
+  color: #ffd9cd;
+  background: linear-gradient(165deg, rgba(178, 34, 18, .9), rgba(120, 22, 10, .95));
+  box-shadow: 0 0 8px rgba(255, 48, 24, .3);
+  z-index: 2;
+}
+
+/* honesty tag: gated / mode-locked (DESIGN_DECISIONS §F) */
+.ema__gate {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  font: 700 8px/1 var(--font-ui);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ui-faint);
+}
+
+.ema:focus-visible { outline: 2px solid var(--ember-soft); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ema { animation: none; transition: none; }
+  .ema--legendary.is-open::after { animation: none; opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .rack__row { grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 10px; }
+  .ema { min-height: 148px; padding: 13px 8px 10px; }
+  .shrine__stamp-text { display: none; }
+}

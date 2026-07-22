@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Festival Scroll">
+  <defs>
+    <radialGradient id="f-bg" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#1b2a63"/>
+      <stop offset="60%" stop-color="#121a3e"/>
+      <stop offset="100%" stop-color="#080b1e"/>
+    </radialGradient>
+    <radialGradient id="f-burst" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff3c4"/>
+      <stop offset="55%" stop-color="#ff9f45"/>
+      <stop offset="100%" stop-color="#ff9f45" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#f-bg)"/>
+  <!-- big firework burst -->
+  <g transform="translate(128 118)">
+    <circle r="86" fill="url(#f-burst)" opacity="0.55"/>
+    <g stroke-width="5" stroke-linecap="round">
+      <g stroke="#ffd23f">
+        <line x1="0" y1="0" x2="0" y2="-92"/>
+        <line x1="0" y1="0" x2="65" y2="-65"/>
+        <line x1="0" y1="0" x2="92" y2="0"/>
+        <line x1="0" y1="0" x2="65" y2="65"/>
+      </g>
+      <g stroke="#ff5d73">
+        <line x1="0" y1="0" x2="0" y2="92"/>
+        <line x1="0" y1="0" x2="-65" y2="65"/>
+        <line x1="0" y1="0" x2="-92" y2="0"/>
+        <line x1="0" y1="0" x2="-65" y2="-65"/>
+      </g>
+      <g stroke="#5aa9ff">
+        <line x1="0" y1="0" x2="34" y2="-84"/>
+        <line x1="0" y1="0" x2="84" y2="-34"/>
+        <line x1="0" y1="0" x2="84" y2="34"/>
+        <line x1="0" y1="0" x2="34" y2="84"/>
+        <line x1="0" y1="0" x2="-34" y2="84"/>
+        <line x1="0" y1="0" x2="-84" y2="34"/>
+        <line x1="0" y1="0" x2="-84" y2="-34"/>
+        <line x1="0" y1="0" x2="-34" y2="-84"/>
+      </g>
+    </g>
+    <g fill="#fff3c4">
+      <circle cx="0" cy="-92" r="6"/><circle cx="92" cy="0" r="6"/>
+      <circle cx="0" cy="92" r="6"/><circle cx="-92" cy="0" r="6"/>
+      <circle cx="65" cy="-65" r="5"/><circle cx="65" cy="65" r="5"/>
+      <circle cx="-65" cy="65" r="5"/><circle cx="-65" cy="-65" r="5"/>
+    </g>
+  </g>
+  <!-- small scroll at the base -->
+  <g transform="translate(128 214)">
+    <rect x="-40" y="-20" width="80" height="34" rx="6" fill="#fff5d6" stroke="#a97f24" stroke-width="3"/>
+    <rect x="-48" y="-26" width="96" height="12" rx="6" fill="#e7c878" stroke="#8a6414" stroke-width="2"/>
+  </g>
+</svg>

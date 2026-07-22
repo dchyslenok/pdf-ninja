@@ -1,0 +1,25 @@
+# CI quality-gate. Validates every PR and every push to main: typecheck, unit
+# tests (Vitest, jsdom — no backend, no DB) and a production build.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Test (Vitest — jsdom)
+        run: npm test
+      - name: Build (must stay green)
+        run: npm run build

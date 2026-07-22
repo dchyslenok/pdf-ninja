@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+.DS_Store
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Local tooling / agent workspace
+.claude/

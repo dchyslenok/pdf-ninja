@@ -1,0 +1,137 @@
+/* ============================================================
+   PDF Ninja — About, "The Forge".
+   The hand behind the blade: author seal, name, two links.
+   Bare composition over the blurred menu art — no plates; the
+   octagon seal and cut-steel link buttons carry the language.
+   Ported 1:1 from the design prototype (art-tmp/css/about.css).
+   Scene/layer/vignette/.layer--fx come from the shared styles.
+   ============================================================ */
+
+.about-bg {
+  background: url('../assets/art/bg.png') center 40% / cover no-repeat;
+  filter: blur(11px) brightness(.38) saturate(.85);
+  scale: 1.06;
+}
+
+.about-back {
+  position: fixed;
+  top: clamp(14px, 2.4vh, 26px);
+  left: clamp(16px, 2.4vw, 30px);
+  z-index: 20;
+}
+
+/* ---------- the smith ---------- */
+
+.smith {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 24px;
+  text-align: center;
+}
+
+/* staggered forge-in: each piece rises like a strike settling */
+.smith > * {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: forge-in .6s cubic-bezier(.2, .9, .3, 1.1) forwards;
+}
+.smith > :nth-child(1) { animation-delay: .05s; }
+.smith > :nth-child(2) { animation-delay: .14s; }
+.smith > :nth-child(3) { animation-delay: .23s; }
+.smith > :nth-child(4) { animation-delay: .32s; }
+.smith > :nth-child(5) { animation-delay: .41s; }
+.smith > :nth-child(6) { animation-delay: .5s; }
+.smith > :nth-child(7) { animation-delay: .62s; }
+@keyframes forge-in {
+  to { opacity: 1; transform: none; }
+}
+
+.smith__sign {
+  font: 700 12px/1 var(--font-ui);
+  letter-spacing: .5em;
+  text-indent: .5em;
+  text-transform: uppercase;
+  color: var(--ui-dim);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+  margin-bottom: 26px;
+}
+
+/* octagon clan seal — the ember gradient stays visible as a forged rim */
+.smith__avatar {
+  width: 112px;
+  height: 112px;
+  padding: 3px;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  background:
+    radial-gradient(120% 120% at 50% 20%, rgba(255, 177, 153, .35), transparent 55%),
+    linear-gradient(160deg, rgba(255, 85, 51, .95), rgba(150, 30, 14, .95));
+  font: 400 52px/1 var(--font-display);
+  color: var(--flash);
+  text-shadow: 0 2px 2px rgba(60, 8, 2, .7);
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .7)) drop-shadow(0 0 26px rgba(255, 48, 24, .3));
+  margin-bottom: 22px;
+}
+.smith__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+
+.smith__name {
+  font: 400 clamp(28px, 5vh, 38px)/1.15 var(--font-display);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--moon-text);
+  text-shadow: 0 2px 0 rgba(4, 6, 14, .85), 0 0 26px rgba(127, 168, 216, .35);
+}
+
+.smith__role {
+  margin-top: 8px;
+  font: 700 12.5px/1.5 var(--font-ui);
+  letter-spacing: .22em;
+  text-indent: .22em;
+  text-transform: uppercase;
+  color: var(--ui-dim);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+}
+
+/* one ember cut between the name and the links */
+.smith__cutline {
+  width: min(300px, 60vw);
+  height: 2px;
+  margin: 26px 0;
+  transform: rotate(-1.6deg);
+  background: linear-gradient(90deg, transparent, var(--ember-soft) 30%, var(--ember-hot) 50%, var(--ember-soft) 70%, transparent);
+  box-shadow: 0 0 12px rgba(255, 48, 24, .7);
+}
+
+.smith__links {
+  display: flex;
+  gap: 12px;
+}
+.smith__links .btn-provider {
+  min-width: 168px;
+  text-decoration: none;
+}
+.smith__links .btn-provider svg { opacity: .85; }
+
+.smith__note {
+  margin-top: 34px;
+  font: 600 11.5px/1.6 var(--font-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #56648a;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+}
+
+@media (max-width: 560px) {
+  .smith__links { flex-direction: column; width: min(300px, 80vw); }
+  .smith__links .btn-provider { width: 100%; }
+}

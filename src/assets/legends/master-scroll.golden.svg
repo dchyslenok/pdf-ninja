@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Master Scroll">
+  <defs>
+    <radialGradient id="g-bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#5a4410"/>
+      <stop offset="60%" stop-color="#33270a"/>
+      <stop offset="100%" stop-color="#1c1505"/>
+    </radialGradient>
+    <linearGradient id="g-paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff5d6"/>
+      <stop offset="100%" stop-color="#e7c878"/>
+    </linearGradient>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe9a6"/>
+      <stop offset="100%" stop-color="#c9962b"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#g-bg)"/>
+  <!-- radiating rays -->
+  <g fill="#ffd76a" opacity="0.28">
+    <path d="M128 128 L120 6 L136 6 Z"/>
+    <path d="M128 128 L250 120 L250 136 Z"/>
+    <path d="M128 128 L136 250 L120 250 Z"/>
+    <path d="M128 128 L6 136 L6 120 Z"/>
+    <path d="M128 128 L44 40 L56 28 Z"/>
+    <path d="M128 128 L212 44 L228 56 Z"/>
+    <path d="M128 128 L216 212 L200 228 Z"/>
+    <path d="M128 128 L40 200 L28 212 Z"/>
+  </g>
+  <!-- rolled scroll -->
+  <g transform="translate(128 132)">
+    <rect x="-58" y="-46" width="116" height="92" rx="8" fill="url(#g-paper)" stroke="#a97f24" stroke-width="3"/>
+    <rect x="-70" y="-58" width="140" height="20" rx="10" fill="url(#g-gold)" stroke="#8a6414" stroke-width="2"/>
+    <rect x="-70" y="38" width="140" height="20" rx="10" fill="url(#g-gold)" stroke="#8a6414" stroke-width="2"/>
+    <g stroke="#b48a2e" stroke-width="4" stroke-linecap="round" opacity="0.7">
+      <line x1="-40" y1="-24" x2="40" y2="-24"/>
+      <line x1="-40" y1="-6" x2="40" y2="-6"/>
+      <line x1="-40" y1="12" x2="22" y2="12"/>
+    </g>
+    <!-- seal star -->
+    <path transform="translate(0 -2)" fill="#e4413a" stroke="#ffdca0" stroke-width="2"
+      d="M0 -20 L5 -6 L20 -6 L8 3 L12 18 L0 9 L-12 18 L-8 3 L-20 -6 L-5 -6 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Shadow Seal">
+  <defs>
+    <radialGradient id="v-bg" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#5b3aa6"/>
+      <stop offset="60%" stop-color="#2e1c58"/>
+      <stop offset="100%" stop-color="#160e2c"/>
+    </radialGradient>
+    <radialGradient id="v-wax" cx="42%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#b98cff"/>
+      <stop offset="70%" stop-color="#7c4fd6"/>
+      <stop offset="100%" stop-color="#4d2c96"/>
+    </radialGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#v-bg)"/>
+  <!-- ripple rings -->
+  <g fill="none" stroke="#a986ff" stroke-width="3" opacity="0.35">
+    <circle cx="128" cy="128" r="96"/>
+    <circle cx="128" cy="128" r="116"/>
+  </g>
+  <!-- wax seal disc -->
+  <g transform="translate(128 128)">
+    <path fill="url(#v-wax)" stroke="#2a1854" stroke-width="4" d="M0 -78
+      C22 -78 24 -62 44 -58 C64 -54 74 -66 82 -48 C90 -30 76 -22 80 -2
+      C84 18 98 22 88 42 C78 62 62 54 48 68 C34 82 40 96 20 96
+      C0 96 -2 80 -22 76 C-42 72 -54 84 -64 66 C-74 48 -60 40 -64 20
+      C-68 0 -82 -4 -72 -24 C-62 -44 -46 -36 -32 -50 C-18 -64 -22 -78 0 -78 Z"/>
+    <!-- embossed shuriken -->
+    <g fill="#ede0ff" opacity="0.92">
+      <path d="M0 -50 L12 -12 L50 0 L12 12 L0 50 L-12 12 L-50 0 L-12 -12 Z"/>
+      <circle cx="0" cy="0" r="9" fill="#4d2c96"/>
+    </g>
+  </g>
+</svg>

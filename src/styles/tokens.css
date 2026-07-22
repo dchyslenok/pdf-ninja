@@ -1,0 +1,44 @@
+/* ============================================================
+   PDF Ninja — design tokens.
+   Ported 1:1 from the design prototype (art-tmp): tokens/tokens.json
+   and css/style.css :root. Source of truth for values; see
+   docs/adr/0015 and the design-system doc for the rules of use.
+
+   `color` — base brand anchors. `--*` derived shades are recurring
+   tints promoted from the prototype CSS so we never re-hardcode them.
+   Plate/panel gradient stops stay bespoke per surface, by design.
+   ============================================================ */
+
+:root {
+  /* base brand anchors */
+  --ink:        #060810; /* night sky, deepest black-blue; backdrops */
+  --steel:      #16244a; /* armor / letter faces of "ninja" */
+  --steel-dim:  #0d1526; /* dark steel, plate fills */
+  --moonlight:  #7fa8d8; /* moonlit steel: borders, icons, secondary text */
+  --moon-text:  #dfe9ff; /* primary light text */
+  --ember:      #ff3018; /* white-hot red: MAIN action & slashes only */
+  --ember-soft: #ff5533; /* softer red: hovers, errors, glows */
+  --ember-hot:  #ffb199; /* white-hot core, READY, popping score */
+  --ui-dim:     #9db1d6; /* muted labels / secondary buttons */
+
+  /* muted text — carries meaning, must stay legible on --ink/--steel-dim */
+  --ui-note:           #6d7fa3; /* explanatory copy in modals */
+  --ui-faint:          #556486; /* hints, quietest text */
+  --input-placeholder: #5b6b8c; /* field placeholders */
+
+  /* muted decorative — not text, no contrast requirement */
+  --life-lost:  #2c3a56; /* extinguished heart / spent elements */
+
+  /* derived palette — recurring shades promoted from the prototype CSS */
+  --moon-bright: #b7c6e4; /* brightest secondary text / icon hover */
+  --moon-2:      #93a5c8; /* mid moon text */
+  --moon-3:      #7f92b8; /* dim moon text (rarity: common, notes) */
+  --moon-meta:   #6f81a6; /* quiet meta labels on rows/plates */
+  --flash:       #fff2ec; /* warm near-white: forged highlights, hot text */
+  --flash-cool:  #f2f7ff; /* cool near-white: active segment/tab labels */
+  --ember-deep:  #b22212; /* dark anchor of ember gradients (KI, super, carve) */
+  --ember-dim:   #c98f7e; /* warm-dim ember text: mode captions, score notes */
+
+  --font-display: 'Shojumaru', 'Trebuchet MS', fantasy;
+  --font-ui:      'Rajdhani', 'Avenir Next Condensed', sans-serif;
+}

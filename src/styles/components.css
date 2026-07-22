@@ -1,0 +1,788 @@
+/* ============================================================
+   PDF Ninja — shared UI components.
+   Ported 1:1 from the design prototype (art-tmp/css/style.css).
+   The signature "cut steel" plates, the katana-cut START button,
+   the screen-slash transition, the auth modal, and the toast.
+   ============================================================ */
+
+/* ---------- HUD buttons: cut-steel icon + label plates ---------- */
+
+.btn-icon,
+.btn-hud {
+  position: relative;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  background: linear-gradient(160deg, rgba(127, 168, 216, .5), rgba(127, 168, 216, .14) 55%, rgba(255, 85, 51, .25));
+  transition: background .25s ease;
+}
+.btn-icon::before,
+.btn-hud::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  clip-path: polygon(8.3px 0, 100% 0, 100% calc(100% - 8.3px), calc(100% - 8.3px) 100%, 0 100%, 0 8.3px);
+  background: linear-gradient(165deg, rgba(20, 30, 58, .92), rgba(8, 12, 24, .92));
+  transition: background .25s ease;
+  z-index: 0;
+}
+.btn-icon > *,
+.btn-hud > * { position: relative; z-index: 1; }
+
+.btn-icon:hover,
+.btn-hud:hover {
+  background: linear-gradient(160deg, rgba(255, 85, 51, .75), rgba(127, 168, 216, .35) 60%, rgba(255, 85, 51, .5));
+}
+
+.btn-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--moonlight);
+}
+.btn-icon:hover { color: var(--moon-text); }
+
+.btn-icon .ic-speaker { fill: currentColor; }
+.btn-icon .ic-waves {
+  stroke: currentColor;
+  stroke-width: 1.7;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.btn-icon .ic-mute {
+  stroke: var(--ember-soft);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 3px rgba(255, 48, 24, .8));
+  transition: opacity .2s ease;
+}
+.btn-icon[aria-pressed="true"] .ic-waves { opacity: 1; }
+.btn-icon[aria-pressed="true"] .ic-mute { opacity: 0; }
+
+.btn-hud {
+  display: inline-block;
+  padding: 10px 20px 11px;
+  font: 700 13px/1 var(--font-ui);
+  letter-spacing: .24em;
+  text-indent: .24em;
+  text-transform: uppercase;
+  color: #c9d8f2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .8);
+  transition: color .25s ease, background .25s ease;
+}
+.btn-hud:hover { color: #fff; }
+
+.btn-hud--solid { color: var(--flash-cool); }
+.btn-hud--solid::before {
+  background: linear-gradient(165deg, rgba(46, 68, 122, .95), rgba(18, 28, 56, .95));
+}
+.btn-hud--solid:hover::before {
+  background: linear-gradient(165deg, rgba(64, 92, 158, .95), rgba(24, 36, 70, .95));
+}
+
+/* ---------- START: the katana-cut button ---------- */
+
+.btn-start {
+  position: relative;
+  width: min(400px, 78vw);
+  height: clamp(72px, 11vh, 92px);
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, .65));
+  transition: transform .3s cubic-bezier(.2, .9, .3, 1.3), filter .3s ease;
+  animation: start-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes start-pulse {
+  0%, 100% { filter: drop-shadow(0 8px 28px rgba(0, 0, 0, .65)) drop-shadow(0 0 10px rgba(255, 48, 24, .12)); }
+  50%      { filter: drop-shadow(0 8px 28px rgba(0, 0, 0, .65)) drop-shadow(0 0 22px rgba(255, 48, 24, .3)); }
+}
+
+.btn-start:hover {
+  transform: translateY(-3px) scale(1.02);
+  animation-play-state: paused;
+  filter: drop-shadow(0 10px 32px rgba(0, 0, 0, .7)) drop-shadow(0 0 34px rgba(255, 48, 24, .55));
+}
+.btn-start:active { transform: translateY(0) scale(.985); }
+
+/* The button is drawn twice — a top and a bottom half, split along
+   the same diagonal the blade travels. Idle: seamless. Click: sliced. */
+.btn-start__half {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(22px 0, calc(100% - 5px) 0, 100% 22px, calc(100% - 22px) 100%, 5px 100%, 0 calc(100% - 22px));
+  background:
+    linear-gradient(168deg, rgba(127, 168, 216, .55), rgba(127, 168, 216, .12) 45%, rgba(255, 85, 51, .4));
+  transition: transform .28s cubic-bezier(.6, -.2, .4, 1.3);
+}
+/* Inner fill uses the FULL hexagon clip on both halves, so the border
+   gradient shows only along the outer perimeter — no seam at the cut. */
+.btn-start__half::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  clip-path: polygon(21px 0, calc(100% - 4.6px) 0, 100% 21px, calc(100% - 21px) 100%, 4.6px 100%, 0 calc(100% - 21px));
+  background:
+    radial-gradient(120% 160% at 50% 120%, rgba(255, 60, 28, .22), transparent 55%),
+    linear-gradient(170deg, #182746 0%, #0c1425 58%, #090e1c 100%);
+}
+.btn-start__half i {
+  position: relative;
+  font: 400 clamp(26px, 4.4vh, 34px)/1 var(--font-display);
+  font-style: normal;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  transition: filter .25s ease;
+}
+.btn-start:hover .btn-start__half i {
+  filter: brightness(1.16) drop-shadow(0 0 9px rgba(255, 85, 51, .5)) drop-shadow(0 0 26px rgba(255, 48, 24, .3));
+}
+
+/* Letters are moonlit steel, like the "ninja" letters of the logo —
+   a cool vertical gradient instead of flat white */
+.btn-start__half i b {
+  display: inline-block;
+  font-weight: 400;
+  --letter-ground: drop-shadow(0 2px 0 rgba(4, 6, 14, .85)) drop-shadow(0 5px 10px rgba(0, 0, 0, .55));
+  background: linear-gradient(180deg, #d6e2f4 0%, #a9bedd 42%, #64809f 74%, #8ba3c4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--letter-ground);
+}
+.btn-start:hover .btn-start__half i b {
+  animation: letter-kick .34s cubic-bezier(.3, 1.4, .5, 1) backwards;
+}
+.btn-start__half i b:nth-child(1) { animation-delay: .05s; }
+.btn-start__half i b:nth-child(2) { animation-delay: .13s; }
+.btn-start__half i b:nth-child(3) { animation-delay: .21s; }
+.btn-start__half i b:nth-child(4) { animation-delay: .29s; }
+.btn-start__half i b:nth-child(5) { animation-delay: .37s; }
+@keyframes letter-kick {
+  0%   { transform: none; filter: var(--letter-ground); }
+  40%  { transform: translateY(-4px) rotate(-4deg); filter: var(--letter-ground) brightness(1.8) drop-shadow(0 0 8px rgba(255, 90, 50, .85)); }
+  100% { transform: none; filter: var(--letter-ground); }
+}
+
+/* Hover teases the coming cut: halves part by a hair along the seam */
+.btn-start:hover:not(.is-cutting) .btn-start__half--top    { transform: translate(-1.5px, -2.5px); }
+.btn-start:hover:not(.is-cutting) .btn-start__half--bottom { transform: translate(1.5px, 2.5px); }
+.btn-start:hover:not(.is-cutting) .btn-start__cutline {
+  transform: rotate(-4.6deg) scaleX(1);
+  opacity: .4;
+}
+
+/* Diagonal split — matches the blade-trail angle of the art */
+.btn-start__half--top    { clip-path: polygon(22px 0, calc(100% - 5px) 0, 100% 22px, 100% 30%, 0 62%, 0 22px); }
+.btn-start__half--bottom { clip-path: polygon(100% 30%, calc(100% - 22px) 100%, 5px 100%, 0 calc(100% - 22px), 0 62%); }
+
+/* White-hot cut edge revealed while slicing */
+.btn-start__cutline {
+  position: absolute;
+  left: -4%; right: -4%;
+  top: 50%;
+  height: 3px;
+  transform: rotate(-4.6deg) scaleX(0);
+  background: linear-gradient(90deg, transparent, var(--ember-hot) 18%, #fff 50%, var(--ember-hot) 82%, transparent);
+  box-shadow: 0 0 16px 3px rgba(255, 80, 40, .9);
+  border-radius: 2px;
+  opacity: 0;
+  transition: transform .3s ease, opacity .3s ease;
+  pointer-events: none;
+}
+
+/* Hover slash streak sweeping across the face of the button */
+.btn-start__slash {
+  position: absolute;
+  top: -60%;
+  left: -35%;
+  width: 26%;
+  height: 220%;
+  transform: rotate(22deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 90, 50, .28) 30%, rgba(255, 220, 200, .85) 50%, rgba(255, 90, 50, .28) 70%, transparent);
+  filter: blur(3px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+.btn-start:hover .btn-start__slash {
+  animation: slash-sweep .55s cubic-bezier(.5, 0, .3, 1);
+}
+@keyframes slash-sweep {
+  0%   { left: -35%; opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { left: 112%; opacity: 0; }
+}
+
+/* Cutting state, driven by JS on click */
+.btn-start.is-cutting { animation: none; }
+.btn-start.is-cutting .btn-start__half--top {
+  transform: translate(-7px, -12px) rotate(-1.6deg);
+}
+.btn-start.is-cutting .btn-start__half--bottom {
+  transform: translate(7px, 12px) rotate(1.4deg);
+}
+.btn-start.is-cutting .btn-start__cutline {
+  animation: cutline-flare .5s ease-out forwards;
+}
+@keyframes cutline-flare {
+  0%   { transform: rotate(-4.6deg) scaleX(0); opacity: 1; }
+  30%  { transform: rotate(-4.6deg) scaleX(1); opacity: 1; }
+  100% { transform: rotate(-4.6deg) scaleX(1); opacity: .75; }
+}
+
+/* ---------- Bottom nav: leaderboard / achievements / settings / about ---------- */
+
+.menu-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.6vw, 30px);
+}
+
+.menu-nav__sep {
+  color: var(--ember-soft);
+  opacity: .55;
+  font-size: 11px;
+  text-shadow: 0 0 8px rgba(255, 48, 24, .8);
+}
+
+.btn-nav {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 2px;
+  font: 700 clamp(12px, 1.5vh, 14px)/1 var(--font-ui);
+  letter-spacing: .34em;
+  text-indent: .34em;
+  text-transform: uppercase;
+  color: var(--ui-dim);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+  transition: color .22s ease, text-shadow .22s ease;
+}
+
+.btn-nav__ic {
+  flex: none;
+  opacity: .7;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .85));
+  transition: opacity .22s ease;
+}
+.btn-nav:hover .btn-nav__ic { opacity: 1; }
+.btn-nav::after {
+  content: '';
+  position: absolute;
+  left: 8%; right: 8%;
+  bottom: 2px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ember-soft) 30%, var(--ember-hot) 50%, var(--ember-soft) 70%, transparent);
+  box-shadow: 0 0 10px rgba(255, 48, 24, .8);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .28s cubic-bezier(.4, 0, .2, 1);
+}
+.btn-nav:hover {
+  color: var(--moon-text);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 16px rgba(127, 168, 216, .5);
+}
+.btn-nav:hover::after { transform: scaleX(1); }
+
+/* ============================================================
+   Screen slash FX + loading veil (the signature scene transition)
+   ============================================================ */
+
+.slash-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+  visibility: hidden;
+}
+.slash-fx.is-active { visibility: visible; }
+
+.slash-fx__trail {
+  position: absolute;
+  top: -30%;
+  left: -45%;
+  width: 34%;
+  height: 175%;
+  transform: rotate(24deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 48, 24, .5) 32%, var(--flash) 50%, rgba(255, 48, 24, .5) 68%, transparent);
+  filter: blur(6px);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.slash-fx.is-active .slash-fx__trail {
+  animation: fx-trail .62s cubic-bezier(.55, 0, .2, 1) forwards;
+}
+@keyframes fx-trail {
+  0%   { left: -45%; opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { left: 125%; opacity: 0; }
+}
+
+.slash-fx__flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(80% 60% at 50% 45%, rgba(255, 90, 50, .3), rgba(255, 240, 234, .1) 55%, transparent);
+  opacity: 0;
+}
+.slash-fx.is-active .slash-fx__flash {
+  animation: fx-flash .62s ease-out forwards;
+}
+@keyframes fx-flash {
+  0%, 20% { opacity: 0; }
+  38%     { opacity: 1; }
+  100%    { opacity: 0; }
+}
+
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  background: var(--ink);
+  color: var(--moonlight);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .45s ease, visibility 0s linear .45s;
+}
+.veil.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .3s ease;
+}
+
+.veil__shuriken { color: var(--ember-soft); }
+.veil.is-active .veil__shuriken {
+  animation: shuriken-spin 1.1s cubic-bezier(.45, .1, .5, .9) infinite;
+  filter: drop-shadow(0 0 12px rgba(255, 48, 24, .7));
+}
+@keyframes shuriken-spin {
+  to { transform: rotate(360deg); }
+}
+
+.veil__label {
+  font: 700 13px/1 var(--font-ui);
+  letter-spacing: .58em;
+  text-indent: .58em;
+  text-transform: uppercase;
+}
+.veil.is-active .veil__label { animation: label-breathe 1.2s ease-in-out infinite; }
+@keyframes label-breathe {
+  0%, 100% { opacity: .55; }
+  50%      { opacity: 1; }
+}
+
+/* ============================================================
+   Auth modal — one window: providers + guest nickname
+   ============================================================ */
+
+.auth {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.auth[hidden] { display: none; }
+
+.auth__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 6, 13, .68);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.auth.is-open .auth__backdrop { opacity: 1; }
+
+.auth__panel {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 34px 34px 28px;
+  clip-path: polygon(26px 0, calc(100% - 6px) 0, 100% 26px, calc(100% - 26px) 100%, 6px 100%, 0 calc(100% - 26px));
+  background: linear-gradient(163deg, rgba(127, 168, 216, .55), rgba(127, 168, 216, .12) 45%, rgba(255, 85, 51, .4));
+  filter: drop-shadow(0 18px 50px rgba(0, 0, 0, .75));
+  opacity: 0;
+  transform: translateY(14px) scale(.97);
+  transition: opacity .3s ease, transform .35s cubic-bezier(.2, .9, .3, 1.2);
+}
+.auth.is-open .auth__panel {
+  opacity: 1;
+  transform: none;
+}
+.auth__panel::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  clip-path: polygon(25px 0, calc(100% - 5.6px) 0, 100% 25px, calc(100% - 25px) 100%, 5.6px 100%, 0 calc(100% - 25px));
+  background:
+    radial-gradient(130% 90% at 50% -10%, rgba(64, 96, 168, .28), transparent 55%),
+    radial-gradient(120% 160% at 50% 125%, rgba(255, 60, 28, .14), transparent 55%),
+    linear-gradient(170deg, #131f3a 0%, #0a1121 55%, #080d1a 100%);
+}
+
+/* one blade pass over the panel as it opens */
+.auth__slash {
+  position: absolute;
+  top: -55%;
+  left: -30%;
+  width: 22%;
+  height: 210%;
+  transform: rotate(22deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 90, 50, .25) 30%, rgba(255, 220, 200, .8) 50%, rgba(255, 90, 50, .25) 70%, transparent);
+  filter: blur(3px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+.auth.is-open .auth__slash { animation: slash-sweep .6s cubic-bezier(.5, 0, .3, 1) .12s; }
+
+.auth__close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: var(--ui-dim);
+  transition: color .2s ease, transform .2s ease;
+}
+.auth__close:hover {
+  color: var(--ember-soft);
+  transform: rotate(90deg);
+}
+
+.auth__title {
+  font: 400 24px/1.2 var(--font-display);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--moon-text);
+  text-shadow: 0 2px 0 rgba(4, 6, 14, .85), 0 0 20px rgba(127, 168, 216, .3);
+  margin-bottom: 6px;
+}
+
+.auth__sub {
+  font: 600 14px/1.4 var(--font-ui);
+  letter-spacing: .06em;
+  color: var(--ui-dim);
+  margin-bottom: 22px;
+}
+
+.auth__providers {
+  display: grid;
+  gap: 10px;
+}
+
+.btn-provider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 16px;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  background: linear-gradient(165deg, rgba(46, 68, 122, .55), rgba(18, 28, 56, .8));
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .28);
+  font: 700 14px/1 var(--font-ui);
+  letter-spacing: .12em;
+  color: var(--moon-text);
+  transition: background .22s ease, box-shadow .22s ease, transform .15s ease;
+}
+.btn-provider:hover {
+  background: linear-gradient(165deg, rgba(64, 92, 158, .65), rgba(24, 36, 70, .85));
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .55), 0 0 18px rgba(64, 96, 168, .25);
+}
+.btn-provider:active { transform: scale(.985); }
+.btn-provider svg { flex: none; }
+
+.btn-provider--danger { color: #f0b5ab; }
+.btn-provider--danger:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 85, 51, .5), 0 0 18px rgba(255, 48, 24, .2);
+}
+
+.auth__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 16px;
+  font: 600 12px/1 var(--font-ui);
+  letter-spacing: .3em;
+  text-indent: .3em;
+  text-transform: uppercase;
+  color: var(--ui-dim);
+}
+.auth__divider i {
+  color: var(--ember-soft);
+  opacity: .5;
+  font-size: 9px;
+  font-style: normal;
+}
+.auth__divider::before,
+.auth__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(127, 168, 216, .35));
+}
+.auth__divider::after {
+  background: linear-gradient(90deg, rgba(127, 168, 216, .35), transparent);
+}
+
+.auth__guest {
+  display: flex;
+  gap: 10px;
+}
+
+.auth__input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  background: rgba(6, 10, 22, .85);
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .3);
+  border: none;
+  font: 600 15px/1 var(--font-ui);
+  letter-spacing: .08em;
+  color: var(--moon-text);
+  caret-color: var(--ember-soft);
+  transition: box-shadow .2s ease;
+}
+.auth__input::placeholder { color: var(--input-placeholder); }
+.auth__input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 85, 51, .65), 0 0 14px rgba(255, 48, 24, .18);
+}
+
+.btn-guest {
+  position: relative;
+  padding: 12px 24px;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  background: linear-gradient(165deg, rgba(255, 85, 51, .85), rgba(178, 34, 18, .9));
+  font: 700 14px/1 var(--font-ui);
+  letter-spacing: .18em;
+  text-indent: .18em;
+  text-transform: uppercase;
+  color: var(--flash);
+  text-shadow: 0 1px 2px rgba(60, 8, 2, .6);
+  transition: filter .2s ease, transform .15s ease;
+}
+.btn-guest:hover { filter: brightness(1.15) drop-shadow(0 0 12px rgba(255, 48, 24, .5)); }
+.btn-guest:active { transform: scale(.97); }
+
+.auth__error {
+  margin-top: 10px;
+  font: 600 13px/1.4 var(--font-ui);
+  letter-spacing: .04em;
+  color: var(--ember-soft);
+}
+
+.auth__note {
+  margin-top: 16px;
+  font: 500 12.5px/1.55 var(--font-ui);
+  letter-spacing: .03em;
+  color: var(--ui-note);
+}
+
+/* signed-in view */
+.auth__whoami {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.auth__whoami-nick {
+  font: 400 20px/1 var(--font-display);
+  color: var(--moon-text);
+  text-shadow: 0 2px 0 rgba(4, 6, 14, .85);
+}
+.auth__whoami-tag {
+  font: 600 11px/1.3 var(--font-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ui-note);
+}
+.auth__profile-actions {
+  display: grid;
+  gap: 10px;
+}
+
+/* HUD profile chip */
+.hud-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px 8px 8px;
+}
+.hud-profile[hidden] { display: none; }
+
+.hud-profile__avatar {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  background: linear-gradient(160deg, rgba(255, 85, 51, .9), rgba(150, 30, 14, .95));
+  font: 400 13px/1 var(--font-display);
+  color: var(--flash);
+}
+.auth__avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 19px;
+}
+.hud-profile__nick {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Toast
+   ============================================================ */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 150px;
+  z-index: 30;
+  translate: -50% 8px;
+  padding: 11px 26px;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  background: rgba(10, 15, 30, .92);
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .35);
+  font: 600 13px/1.4 var(--font-ui);
+  letter-spacing: .2em;
+  text-indent: .2em;
+  text-transform: uppercase;
+  color: var(--moon-text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease, translate .3s ease;
+}
+.toast.is-visible {
+  opacity: 1;
+  translate: -50% 0;
+}
+.toast em {
+  font-style: normal;
+  color: var(--ember-soft);
+}
+
+/* ============================================================
+   Presence — live "online" badge (HUD) + 24h traffic plate
+   ============================================================ */
+
+/* Live online counter — sits in the top HUD row, matches .btn-icon height.
+   `.online` is an unclipped wrapper so the hover tooltip can overflow the
+   badge's clip-path (which would otherwise crop it). */
+.online {
+  position: relative;
+  outline: none;
+}
+.online-badge {
+  /* one-off: a "live/online" status green — the palette has no success token */
+  --live: #57e39a;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 14px 0 12px;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  background: linear-gradient(165deg, rgba(20, 30, 58, .92), rgba(8, 12, 24, .92));
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .28);
+  font: 700 13px/1 var(--font-ui);
+  color: var(--moon-text);
+  user-select: none;
+  cursor: default;
+  transition: box-shadow .2s ease;
+}
+.online:hover .online-badge,
+.online:focus-visible .online-badge {
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .5);
+}
+.online-badge__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--live);
+  animation: online-pulse 2.4s ease-out infinite;
+}
+@keyframes online-pulse {
+  0%   { box-shadow: 0 0 6px 0 rgba(87, 227, 154, .9), 0 0 0 0 rgba(87, 227, 154, .5); }
+  70%  { box-shadow: 0 0 6px 0 rgba(87, 227, 154, .9), 0 0 0 8px rgba(87, 227, 154, 0); }
+  100% { box-shadow: 0 0 6px 0 rgba(87, 227, 154, .9), 0 0 0 0 rgba(87, 227, 154, 0); }
+}
+.online-badge__count {
+  font-variant-numeric: tabular-nums;
+  color: var(--flash-cool);
+}
+.online-badge__label {
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ui-dim);
+}
+
+/* 24h number — a small plate dropping from the badge on hover/focus. Just the
+   count + a caption; no chart, no separate widget. */
+.online-badge__tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 9px 13px 10px;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  background: linear-gradient(165deg, rgba(20, 30, 58, .96), rgba(8, 12, 24, .96));
+  box-shadow: inset 0 0 0 1px rgba(127, 168, 216, .3);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.online:hover .online-badge__tip,
+.online:focus-visible .online-badge__tip {
+  opacity: 1;
+  transform: none;
+}
+.online-badge__tip-num {
+  font: 400 20px/1 var(--font-display);
+  color: var(--moon-text);
+  font-variant-numeric: tabular-nums;
+}
+.online-badge__tip-cap {
+  font: 600 10px/1 var(--font-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ui-note);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .hud-top__group { gap: 8px; }
+  .btn-hud { padding: 9px 13px 10px; letter-spacing: .16em; font-size: 12px; }
+  .menu-nav { gap: 12px; }
+  .btn-nav { letter-spacing: .22em; text-indent: .22em; }
+  .toast { width: max-content; max-width: 92vw; bottom: 130px; }
+  /* Tight screens: keep the live dot + count, drop the "online" word. */
+  .online-badge { padding: 0 11px 0 10px; height: 42px; }
+  .online-badge__label { display: none; }
+}

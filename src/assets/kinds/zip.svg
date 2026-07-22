@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="100" viewBox="0 0 128 100">
+  <!-- ZIP archive: a folder with a zipper down the middle -->
+  <path d="M6 16 a6 6 0 0 1 6-6 h32 l10 10 h62 a6 6 0 0 1 6 6 v62 a6 6 0 0 1 -6 6 H12 a6 6 0 0 1 -6 -6 z" fill="#c98f1b"/>
+  <path d="M6 30 h116 v52 a6 6 0 0 1 -6 6 H12 a6 6 0 0 1 -6 -6 z" fill="#f2b93b"/>
+  <g fill="#8a6d1f">
+    <rect x="59" y="30" width="10" height="7"/>
+    <rect x="59" y="43" width="10" height="7"/>
+    <rect x="59" y="56" width="10" height="7"/>
+  </g>
+  <rect x="56" y="66" width="16" height="12" rx="3" fill="#8a6d1f"/>
+  <rect x="61" y="70" width="6" height="5" rx="1.5" fill="#f2b93b"/>
+</svg>
