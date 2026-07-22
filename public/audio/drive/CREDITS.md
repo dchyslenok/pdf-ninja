@@ -1,14 +1,30 @@
-# Drive-mode soundtrack — bring your own tracks
+# Drive-mode soundtrack
 
-**No music ships in this folder.** PDF Ninja's default soundtrack is **Classic**
-(a fully self-contained mix: a synthesized in-game bed + the CC-BY koto menu
-themes in `../menu/`), so the game has music out of the box with nothing to add.
+**Drive** is the default soundtrack: a high-energy playlist (drum & bass +
+punk/rock) that plays in the lobby and in-game. The tracks below are free music
+from [Pixabay](https://pixabay.com/music/), used under the
+[Pixabay Content License](https://pixabay.com/service/license-summary/) — free
+for commercial use, **no attribution required**. Each filename keeps its Pixabay
+author and id. (If the folder is ever emptied, Drive gracefully falls back to the
+synthesized bed, so the game is never silent.)
 
-**Drive** mode is an optional, high-energy playlist you assemble yourself from
-**free / open-license** music. Until you add tracks, selecting Drive simply
-falls back to the synth bed — the game is never silent.
+## Bundled tracks (Pixabay)
 
-## How to add tracks
+| # | Author | File |
+| --- | --- | --- |
+| 1 | audiodollar | `audiodollar-drum-and-bass-drum-amp-bass-549621.mp3` |
+| 2 | monume | `monume-drum-amp-bass-dnb-music-dampb-drum-and-bass-519203.mp3` |
+| 3 | the_mountain | `the_mountain-drum-and-bass-133276.mp3` |
+| 4 | the_mountain | `the_mountain-drum-and-bass-155574.mp3` |
+| 5 | alexgrohl | `alexgrohl-outta-line-driving-happy-pop-punk-457384.mp3` |
+| 6 | alexgrohl | `alexgrohl-punk-rock-478794.mp3` |
+| 7 | audiogreen | `audiogreen-punk-rock-287442.mp3` |
+| 8 | kulakovka | `kulakovka-rock-punk-274976.mp3` |
+| 9 | lnplusmusic | `lnplusmusic-pop-punk-rock-music-469456.mp3` |
+| 10 | octosound | `octosound-punk-rock-374044.mp3` |
+| 11 | vibemode | `vibemode-punk-rock-heatwave-545931.mp3` |
+
+## How to add / swap tracks
 
 1. Download some tracks you're allowed to redistribute (see sources below).
 2. Convert to `.mp3` if needed and drop the files in **this folder**

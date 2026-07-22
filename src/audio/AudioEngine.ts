@@ -32,7 +32,20 @@ export type MusicMode = "classic" | "drive";
 // a curated list of free sources and a ready-to-paste manifest. Empty ⇒ "drive"
 // mode uses the synth bed.
 const DRIVE_TRACKS: string[] = [
-  // e.g. "my-free-track",  → public/audio/drive/my-free-track.mp3
+  // Free high-energy tracks from Pixabay (Pixabay Content License, no
+  // attribution required). Filenames keep the Pixabay author + id. See
+  // public/audio/drive/CREDITS.md. Add a track = drop the file + add a line.
+  "audiodollar-drum-and-bass-drum-amp-bass-549621",
+  "monume-drum-amp-bass-dnb-music-dampb-drum-and-bass-519203",
+  "the_mountain-drum-and-bass-133276",
+  "the_mountain-drum-and-bass-155574",
+  "alexgrohl-outta-line-driving-happy-pop-punk-457384",
+  "alexgrohl-punk-rock-478794",
+  "audiogreen-punk-rock-287442",
+  "kulakovka-rock-punk-274976",
+  "lnplusmusic-pop-punk-rock-music-469456",
+  "octosound-punk-rock-374044",
+  "vibemode-punk-rock-heatwave-545931",
 ].map((name) => `${import.meta.env.BASE_URL}audio/drive/${name}.mp3`);
 const CLASSIC_GAIN = 0.08; // quiet synth bed
 const DRIVE_GAIN = 0.5; // real tracks carry the mix
@@ -77,9 +90,9 @@ export class AudioEngine {
   private nextNoteTime = 0;
   private tempo = 1;
   // Mirrors the app-level default (App reads/persists the preference and
-  // pushes it in before music starts); classic (fully self-contained) is the
-  // default — drive needs tracks the player drops in themselves.
-  private musicMode: MusicMode = "classic";
+  // pushes it in before music starts); drive (the high-energy playlist) is the
+  // default, falling back to the synth bed if the drive folder is ever empty.
+  private musicMode: MusicMode = "drive";
   private track: HTMLAudioElement | null = null;
   private trackSrc: MediaElementAudioSourceNode | null = null;
   private bag: number[] = []; // shuffle-bag of drive track indices

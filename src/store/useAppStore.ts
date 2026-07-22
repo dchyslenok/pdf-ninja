@@ -99,10 +99,10 @@ export const useAppStore = create<AppState>((set, get) => ({
       volume: Number.isFinite(stored.sound?.volume)
         ? (stored.sound!.volume as number)
         : 60,
-      // In-game soundtrack on by default; "classic" (fully self-contained) is
-      // the default mode — "drive" needs tracks the player drops in themselves.
+      // In-game soundtrack on by default; "drive" (the high-energy playlist) is
+      // the default mode, "classic" is the self-contained synth + koto option.
       music: stored.sound?.music ?? true,
-      musicMode: stored.sound?.musicMode === "drive" ? "drive" : "classic",
+      musicMode: stored.sound?.musicMode === "classic" ? "classic" : "drive",
       // HUD master mute is off by default; persisted so a reload honours it.
       muted: !!stored.sound?.muted,
     },

@@ -36,7 +36,7 @@ export function musicPlan(
   sound: SoundSettings,
 ): "drive" | "synth" | "koto" | "none" {
   if (!sound.music) return "none";
-  if ((sound.musicMode ?? "classic") === "drive") return "drive";
+  if ((sound.musicMode ?? "drive") === "drive") return "drive";
   return scene === "menu" ? "koto" : "synth";
 }
 

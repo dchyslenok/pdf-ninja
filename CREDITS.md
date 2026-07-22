@@ -34,9 +34,17 @@ it if you change the UI.
   [`public/audio/menu/CREDITS.md`](public/audio/menu/CREDITS.md).
 
 The in-game **Classic** bed and all sound effects are synthesized in code (Web
-Audio) — no audio files, nothing to attribute. **Drive** mode ships with no
-music; you add your own free/open-license tracks (see
-[`public/audio/drive/CREDITS.md`](public/audio/drive/CREDITS.md)).
+Audio) — no audio files, nothing to attribute.
+
+## Drive-mode music — Pixabay (Pixabay Content License)
+
+The **Drive** soundtrack is free high-energy music from
+[Pixabay](https://pixabay.com/music/), used under the
+[Pixabay Content License](https://pixabay.com/service/license-summary/) (free for
+commercial use, no attribution required). Each file keeps its Pixabay author and
+id in the filename; the roster is listed in
+[`public/audio/drive/CREDITS.md`](public/audio/drive/CREDITS.md). Swap in your
+own tracks any time.
 
 ## Original art (CC0)
 

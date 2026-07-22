@@ -375,13 +375,13 @@ export default function SettingsScreen() {
               <div className="field__label">
                 <span className="field__name">Soundtrack</span>
                 <span className="field__note">
-                  Classic — a self-contained ninja soundtrack · Drive — your own
-                  tracks (drop files in public/audio/drive)
+                  Drive — high-energy tracks that hit · Classic — a quiet
+                  synth & koto bed
                 </span>
               </div>
               <div className="field__control">
                 <div className="seg" role="radiogroup" aria-label="Soundtrack">
-                  {(["classic", "drive"] as MusicMode[]).map((m) => (
+                  {(["drive", "classic"] as MusicMode[]).map((m) => (
                     <button
                       key={m}
                       className={`seg__opt${

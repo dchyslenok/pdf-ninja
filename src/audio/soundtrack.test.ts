@@ -32,9 +32,9 @@ describe("musicPlan — what the music path plays per scene", () => {
     expect(musicPlan("menu", { ...base, muted: true })).toBe("drive");
   });
 
-  it("defaults an absent mode to classic (koto in the lobby)", () => {
-    expect(musicPlan("menu", { ...base, musicMode: undefined })).toBe("koto");
-    expect(musicPlan("game", { ...base, musicMode: undefined })).toBe("synth");
+  it("defaults an absent mode to drive", () => {
+    expect(musicPlan("menu", { ...base, musicMode: undefined })).toBe("drive");
+    expect(musicPlan("game", { ...base, musicMode: undefined })).toBe("drive");
   });
 });
 

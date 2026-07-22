@@ -35,7 +35,7 @@ export interface SoundSettings {
   sfx?: boolean;
   volume?: number;
   music?: boolean; // in-game soundtrack on/off (default on)
-  musicMode?: "classic" | "drive"; // "classic" (self-contained) is the default
+  musicMode?: "classic" | "drive"; // "drive" (high-energy playlist) is the default
   muted?: boolean; // in-game HUD master mute — silences all buses (default off)
 }
 
